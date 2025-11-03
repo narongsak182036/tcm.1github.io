@@ -1,0 +1,3360 @@
+<?php
+include "conf.inc.php";
+
+$id_card = $_GET['id'];
+
+$sql = "SELECT * FROM tbmember WHERE id_card = '$id_card'";
+$sql_query = mysql_query($sql);
+$data_mem = mysql_fetch_array($sql_query);
+$mem_name = $data_mem['fullname'];
+//echo $userName." /".$password;
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color:#d81b60;  /* สีชมพูอ่อน */
+        color: #212121; /* สีดำ */
+    }
+    .select-container {
+        margin-bottom: 10px;
+    }
+    .highlight {
+        font-weight: bold;
+        color: red;
+    }
+    .flex-container {
+        display: flex;
+        gap: 20px; /* ระยะห่างระหว่างคอลัมน์ */
+    }
+    .flex-column {
+        flex: 1; /* ทำให้คอลัมน์มีขนาดเท่ากัน */
+        min-width: 300px; /* ป้องกันคอลัมน์หดตัวมากเกินไป */
+        padding: 15px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        border: 2px solid #f0f0f0;
+    }
+
+    /* ปรับปรุงสไตล์ของ label */
+    .flex-column label {
+        color: #0000ff; /* สีน้ำเงิน */
+        font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 24px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+    }
+    /* เพิ่มการกำหนดขนาดและสีของข้อความสำหรับเลือกบางตัว */
+    #pulseCharacteristics {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #ff6347; /* สีส้ม */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+ #tongueColor {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #ff6347; /* สีส้ม */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #tongueColor {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #ff6347; /* สีส้ม */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #tongueFeature {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #ff6347; /* สีส้ม */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+   #tongueCoating {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #ff6347; /* สีส้ม*/
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #temperatureSymptom {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #sweatType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #feverType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+ #headacheType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #mucusType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #mucusType2 {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+   #moodType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ #kouwei {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #appetiteType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #sleepType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+   #urinationType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /*สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+   #stoolType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #90ee90; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ 
+  #symptomType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #add8e6; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+
+ #symptomDuration {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #add8e6; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ #PositionType {
+      color: ; /* ปรับสีข้อความใน select */
+      background-color: #add8e6; /* สีเขียว */
+       font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 16.5px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+ }
+ #result {
+  margin-top: 20px; /* ระยะห่างจากด้านบน 20 พิกเซล */
+  font-weight: bold; /* ทำให้ข้อความหนา */
+  color: #333; /* สีข้อความเป็นสีเทาเข้ม */
+  padding: 20px; /* ระยะห่างภายใน (padding) 20 พิกเซล รอบๆ */
+  border: 1px solid #ddd; /* กรอบขอบเป็นเส้นทึบ 1 พิกเซล สีเทาอ่อน */
+  background-color: #ffffff; /* สีพื้นหลังเป็นสีขาว */
+  border-radius: 8px; /* มุมกรอบโค้งมน 8 พิกเซล */
+  font-size: 18px; /* ขนาดตัวอักษร 18 พิกเซล */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* เงาด้านนอกกล่อง 0 พิกเซลแนวนอน, 4 พิกเซลแนวตั้ง, เบลอ 8 พิกเซล */
+}
+
+#result h2 {
+  color: #4CAF50; /* สีข้อความหัวข้อเป็นสีเขียวสด */
+  font-size: 22px; /* ขนาดตัวอักษรของหัวข้อ 22 พิกเซล */
+  text-decoration: underline; /* ขีดเส้นใต้หัวข้อ */
+}
+
+ 
+ 
+ 
+ 
+ 
+    .flex-column label:hover {
+        color: #ff6347; /* เมื่อ hover จะเปลี่ยนเป็นสีส้ม */
+    }
+
+    .flex-column:first-child {
+        border-right: 2px solid #f0f0f0; /* คั่นระหว่างสองคอลัมน์ */
+    }
+
+    h1 {
+        color:  #fff; /* สีขาว */
+         font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 40px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+        
+    }
+
+    h2 {
+        color: #d81b60; /* สีชมพูเข้ม */
+        font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 35px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+        
+        
+        
+    }
+
+    h3 {
+        color:rgb(12, 12, 12); /* สีชมพูเข้ม */
+        font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 20px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+        background-color:rgb(191, 247, 61); /* สีพื้นหลังเป็นสีขาว */
+        
+        
+        
+    }
+    
+    select {
+        width: 100%;
+        padding: 8px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background-color: #f8f8f8;
+        font-size: 16px;
+    }
+
+    button {
+        background-color: #d81b60; /* สีชมพูเข้ม */
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+        font-weight: bold; /* กำหนดให้ตัวอักษรหนา */
+        font-size: 18px; /* ขยายขนาดตัวอักษร */
+        letter-spacing: 1px; /* เพิ่มระยะห่างระหว่างตัวอักษร */
+        text-transform: uppercase; /* เปลี่ยนตัวอักษรเป็นตัวพิมพ์ใหญ่ทั้งหมด */
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ตัวอักษร */
+        margin-bottom: 8px; /* เพิ่มระยะห่างระหว่าง label และเนื้อหา */
+        transition: color 0.3s ease; /* เพิ่มการเปลี่ยนสีแบบนุ่มนวล */
+    }
+
+    button:hover {
+        background-color: #d81b60;  /* สีชมพูเข้มขึ้นเมื่อ hover */
+    }
+
+    button:focus {
+        outline: none;
+    }
+
+    /* ปรับเป็นแนวตั้งเมื่อหน้าจอเล็ก */
+    @media (max-width: 768px) {
+        .flex-container {
+            flex-direction: column;
+        }
+
+        .flex-column:first-child {
+            border-right: none;
+            border-bottom: 2px solid #f0f0f0;
+       }
+        #barChartContainer {
+            margin-top: 20px;
+            width: 80%;
+            max-width: 600px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+
+
+
+<body>
+    <h1>โปรเเกรมสนับสนุนการวิเคราะห์โรคตามศาสตร์การแพทย์แผนจีน <span></h1>
+    
+    <div class="flex-container">
+        <!-- คอลัมน์ที่ 1 -->
+        <div class="flex-column">
+            <body>
+   
+    
+    <!-- ระบบวิเคราะห์สุขภาพ ภาคิน -->
+    <h3>ชื่อคนไข้ : <?php echo $mem_name;?><br><br> HN:</h3> 
+    
+    <br>
+    <h2>ระบบวิเคราะห์สุขภาพ ภาคิน🏥</h2>  <br>
+     <label for="symptomType">1.เลือกอาการหลัก(主诉)🧑‍⚕️:</label>
+     
+    <select id="symptomType">
+       <option value="">-- 🔍วันนี้คนไข้เป็นอะไรมาครับ-ค่ะ(主诉) What brings you in today? --</option>
+        <option value="เป็นไข้หวัด(感冒)">เป็นไข้หวัด(感冒) Do you have a fever or a cold?</option>
+        <option value="ไอ(咳嗽)">ไอ(咳嗽) Do you have a cough?</option>
+        <option value="ปวดหัว/ปวดศีรษะ(头痛)">ปวดหัว/ปวดศีรษะ(头痛) Do you have a headache?</option>
+        <option value="เวียนหน้าเวียนศีรษะ(眩晕)">เวียนหน้าเวียนศีรษะ(眩晕) Do you feel dizzy?</option>
+        <option value="นอนไม่ค่อยหลับ(不寐)">นอนไม่ค่อยหลับ(不寐) Are you sleeping well?</option>
+        <option value="ถ่ายยาก/ถ่ายลำบาก(便秘)">ถ่ายยาก/ถ่ายลำบาก(便秘) Are your bowel movements normal?</option>
+        <option value="ถ่ายท้อง/ท้องเสีย(泄泻)">ถ่ายท้อง/ท้องเสีย(泄泻) you have diarrhea?</option>
+        <option value="อัมพาต(ชา/ไม่มีแรง/ไม่รู้สีก)ครึ่งซีก(中风)">อัมพาต(ชา/ไม่มีแรง/ไม่รู้สีก)ครึ่งซีก(中风)</option>
+        <option value="ปวดเมื่อยตามตัว(痹症)">ปวดเมื่อยตามตัว(痹症)Do you have any body aches or muscle pain?</option>
+        <option value="ปวดหลัง/ปวดเอว(腰痛)">ปวดหลัง/ปวดเอว(腰痛)</option>
+        <option value="ปวดสะโพกก้น(สลักเพรช)(梨状肌宗合正)">ปวดสะโพกก้น(สลักเพรช)(梨状肌宗合正)</option>
+        <option value="ปวดเข่า(膝盖痛)">ปวดเข่า(膝盖痛)How long have you been having knee pain?</option>
+        <option value="ปวดตึงคอบ่าไหล่(office syndrome)">ปวดตึงคอบ่าไหล่(office syndrome)How long have your neck and shoulders been stiff or painful?</option>
+        <option value="ออกร้อนตามมือเเละเท้า(手足发热)">ออกร้อนตามมือเเละเท้า(手足发热)</option>
+        <option value="มีปัญหากระดูกต้นคอ(颈椎病)">มีปัญหากระดูกต้นคอ(颈椎病)</option>
+
+        
+      </select><span>
+      
+        <select id="symptomDuration">
+        <option value="">-- 🔍ระยะเวลาที่เป็น (时间)--</option>
+        <option value="1-3 วัน">1-3 วัน</option>
+        <option value="4-7 วัน">4-7 วัน</option>
+        <option value="8-15 วัน">8-15 วัน</option>
+        <option value="16-31 วัน">16-31 วัน</option>
+        <option value="1-3 เดือน">1-3 เดือน</option>
+        <option value="3-6 เดือน">3-6 เดือน</option>
+        <option value="6-12 เดือน">6-12 เดือน</option>
+        <option value="มากกว่า 1ปี">มากกว่า 1ปี</option>
+        </select>
+
+
+        <select id="PositionType">
+      	<option value="">-- 🔍ตำเเหน่งที่เป็น (部位) --</option>
+        <option value="ศีรษะ">ศีรษะ 头部 </option>
+        <option value="ใบหน้า">ใบหน้า 脸部</option>
+        <option value="ท้อง">ท้อง 腹部</option>
+        <option value="หลัง-เอว">หลัง-เอว 腰部/背部</option>
+        <option value="คอ-บ่า-ไหล่">คอ-บ่า-ไหล่ 颈项及肩膀</option>
+        <option value="สะโพก">สะโพก 臀部</option>
+        <option value="เข่า">เข่า 膝盖</option>
+        <option value="มือ">มือ 手部</option>
+        <option value="เท้า">เท้า 脚部</option>
+        <option value="ด้านซ้าย">ด้านซ้าย 左侧</option>
+        <option value="ด้านขวา">ด้านขวา 右侧</option>
+        <option value="ด้านบน">ด้านบน 上肢</option>
+        <option value="ด้านล่าง">ด้านล่าง 下肢</option>
+        <option value="ด้านหน้า">ด้านหน้า 前面</option>
+        <option value="ด้านหลัง">ด้านหลัง 后面</option>
+        <option value="yangmingPain">ปวดตำแหน่ง หยางหมิง阳明</option>
+        <option value="taiyangPain">ปวดตำแหน่ง ไท่หยาง太阳</option>
+        <option value="shaoyangPain">ปวดตำแหน่ง เส้าหยาง少阳</option>
+        <option value="zhuoyinPain">ปวดตำแหน่ง จั๋วอิน厥阴</option>
+        <option value="shaoyinPain">ปวดตำแหน่ง เส้าอิน少阴</option>
+        <option value="taiyinPain">ปวดตำแหน่ง ไท่หยิน太阴</option>
+        <option value="dafuPain">ปวดตำแหน่ง 大腹</option>
+        <option value="dafuPain">ปวดตำแหน่ง 小腹</option>
+        <option value="dafuPain">ปวดตำแหน่ง 少腹</option>
+      
+        </select><br><br>
+      
+      
+    
+    
+     <label for="symptomType">2.เลือกอาการร่วม(伴证)🩺:</label>
+     
+    <select id="temperatureSymptom"multiple>
+   <option value="">-- 🔍ช่วงนี้มีกลัวหนาว-ร้อนไหมครับ-ค่ะ(问寒-热) Have you been feeling unusually cold or hot lately?--</option>
+   <option value="อาการกลัวหนาว"> 恶寒 อาการกลัวหนาว </option>
+    <option value="อาการกลัวร้อน"> 恶热 อาการกลัวร้อน</option>
+    <option value="อาการชอบหนาว"> 喜寒 อาการชอบหนาว </option>
+    <option value="อาการชอบร้อน">喜热 อาการชอบร้อน </option>
+    <option value="fare">发热 มีไข้,ตัวร้อน </option>
+    <option value="กลัวหนาวมากตัวร้อนน้อย"> 恶寒重发热轻 กลัวหนาวมากตัวร้อนน้อย </option>
+    <option value="กลัวหนาวน้อยตัวร้อนมาก"> 恶寒轻发热重 กลัวหนาวน้อยตัวร้อนมาก </option>
+    <option value="hanrewanglaiyoudingshi"> 寒热往来有定时 กลัวหนาวกลัวร้อนสลับกันเเบบมีเวลาเกิดที่ชัดเจน </option>
+    <option value="hanrewanglaiwudingshi"> 寒热往来无定时 กลัวหนาวกลัวร้อนสลับกันเเบบไม่มีเวลาเกิดที่ชัดเจน </option>
+    <option value="อาการแรกเริ่มร่วมกลัวหนาว"> 新病恶寒 อาการแรกเริ่มร่วมกลัวหนาว </option>
+    <option value="อาการโรคนานกลัวหนาว">久病畏寒 อาการโรคนานกลัวหนาว </option>
+</select><span><span>
+
+
+    <select id="sweatType" multiple>
+       <option value="">-- 🔍มีเหงื่อไหมครับ-ค่ะ(问汗)Are you experiencing sweating? --</option>
+        <option value="ปกติ无">ปกติ无</option>
+        <option value="เหงื่อออกเองตอนกลางวัน自汗"> 自汗 เหงื่อออกเองตอนกลางวัน</option>
+        <option value="เหงื่อออกเองตอนกลางคืน(ระหว่างนอนหลับ)盗汗">盗汗 เหงื่อออกเองตอนกลางคืน(ระหว่างนอนหลับ)</option>
+        <option value="เหงื่อออกแบบเย็น凉汗">凉汗 เหงื่อออกแบบเย็น</option>
+        <option value="เหงื่อออกแบบร้อน热汗"> 热汗 เหงื่อออกแบบร้อน</option>
+        <option value="เหงื่อออกที่มือ-เท้า手足发汗">手足发汗 เหงื่อออกที่มือ-เท้า</option>
+        <option value="มีเหงื่อออกที่หน้าอก心胸发汗"> 心胸发汗 มีเหงื่อออกที่หน้าอก</option>
+        <option value="เหงื่อออกเป็นสีเหลือง黄汗"> 黄汗 เหงื่อออกเป็นสีเหลือง</option>
+
+    </select><span><span>
+
+         <select id="feverType"multiple>
+        <option value="">-- 🔍ช่วงนี้มีไข้ไหมครับ-ค่ะ(问发烧) Have you had a fever lately?--</option>
+        <option value="ไข้สูง">壮热 ไข้สูง</option>
+        <option value="ไข้ตอนบ่าย">潮热 ไข้ตอนบ่าย</option>
+        <option value="ไข้ต่ำๆ"> 微热 ไข้ต่ำๆ</option>
+    </select><span><span>
+     <select id="headacheType"multiple>
+        <option value="">-- 🔍ลักษณะการปวดเป็นอย่างไรครับ-ค่ะ(问疼痛) What is the nature of your pain?--</option>
+        <option value="noPain">ไม่มี无</option>
+        <option value="ปวดแบบเข็มทิ่ม刺痛">刺痛 ปวดแบบเข็มทิ่ม The pain is sharp and stabbing.</option>
+        <option value="ปวดแบบรำคาญ隐痛">隐痛 ปวดแบบรำคาญ It’s an annoying or bothersome pain.</option>
+        <option value="เดี่ยวเป็นเดี๋ยวหาย反复"> 反复 เดี่ยวเป็นเดี๋ยวหาย</option>
+        <option value="ปวดแบบตึง胀痛">胀痛 ปวดแบบตึง It feels like a tight or stiff pain.</option>
+        <option value="ชอบกด 喜按"> 喜按 ชอบกด I like to press or massage it. </option>
+        <option value="ไม่ชอบกด 拒按">拒按 ไม่ชอบกด  I don’t like to press it.</option>
+        <option value="ได้รับความเย็นแล้วอาการหนักขึ้น着凉发作">着凉发作 ได้รับความเย็นแล้วอาการหนักขึ้น</option>
+        <option value="ได้รับความร้อนแล้วอาการหนักขึ้น着热发作">着热发作 ได้รับความร้อนแล้วอาการหนักขึ้น</option>
+        <option value="ตอนเช้าๆอาการจะปวดมาก白天发作">白天发作 ตอนเช้าๆอาการจะปวดมาก</option>
+        <option value="ตอนกลางคืนอาการจะปวดมาก天黑发作"> 天黑发作 ตอนกลางคืนอาการจะปวดมาก</option>
+    </select><span><span>
+       <select id="mucusType"multiple>
+       <option value="">-- 🔍มีเสมหะไหมครับ-ค่ะ(问痰) --</option>
+        <option value="normal">ปกติ正常</option>
+        <option value="whiteMucus">痰白 เสมหะสีขาว</option>
+        <option value="yellowMucus">痰黄 เสมหะสีเหลือง</option>
+        <option value="morningMucus">早晨较多 เสมหะมากตอนเช้า</option>
+        <option value="nightMucus">睡前较多 เสมหะมากตอนกลางคืน</option>
+        <option value="easyToExpel">易咯出 เอาออกง่าย</option>
+        <option value="hardToExpel">难于咯出 เอาออกยาก</option>
+        <option value="stickyMucus">质黏 เสมหะเหนียว</option>
+        <option value="clearMucus">质稀 เสมหะใส</option>
+    </select><span><span>
+     <select id="mucusType2"multiple>
+   <option value="">-- 🔍มีน้ำมูกไหมครับ-ค่ะ(问鼻涕) --</option>
+        <option value="normal">ปกติ正常</option>
+        <option value="clearMucus"> 鼻流清涕 น้ำมูกไสไหล</option>
+        <option value="thickMucus">浊涕 น้ำมูกเหนียวข้น</option>
+        <option value="smellyMucus">气腥臭 น้ำมูกมีกลิ่นเหม็น</option>
+        <option value="sneezingMucus">伴喷嚏频作 มีอาการจามร่วม</option>
+        <option value="largeAmountMucus"> 量多 น้ำมูกปริมาณมาก</option>
+        <option value="smallAmountMucus">量少 น้ำมูกปริมาณน้อย</option>
+        <option value="morningMucus">早晨发作 ตื่นมาตอนเช้าน้ำมูกเยอะ</option>
+        <option value="nightMucus">睡前发作 ก่อนนอนน้ำมูกเยอะ</option>
+        <option value="dayMucus">白天发作 ตอนกลางวันน้ำมูกเยอะ</option>
+        <option value="nighttimeMucus">天黑发作 ตอนกลางคืนน้ำมูกเยอะ</option>
+    </select><span><span>
+   
+      <select id="moodType"multiple>
+         <option value="">-- 🔍อารมณ์ช่วงนี้เป็นอย่างไรบ้างครับ-ค่ะ(问情志) --</option>
+        <option value="normal">ปกติ</option>
+        <option value="อารมณ์หงุดหงิด心烦">心烦 อารมณ์หงุดหงิด</option>
+       	<option value="โมโหง่าย易怒">易怒 โมโหง่าย</option>
+        <option value="จิตใจกระวนกระวาย躁扰不宁">躁扰不宁 จิตใจกระวนกระวาย</option>
+        
+    </select><span><span>
+     <select id="appetiteType"multiple>
+           <option value="">-- 🔍ความยากอาหารเป็นอย่างไรบ้างครับ-ค่ะ (问饮食)--</option>
+        <option value="normalAppetite">ปกติ正常</option>
+        <option value="เบื่ออาหาร纳呆">纳呆 เบื่ออาหาร</option>
+        <option value="หิวบ่อย多饥">多饥 หิวบ่อย</option>
+        <option value="รู้สึกอาหารไม่ย่อย水谷不化">水谷不化 รู้สึกอาหารไม่ย่อย</option>
+        <option value="ชอบทานอาหารรสเย็น喜冷饮">喜冷饮 ชอบทานอาหารรสเย็น</option>
+        <option value="ชอบทานอาหารรสร้อน喜热饮">喜热饮 ชอบทานอาหารรสร้อน</option>
+        <option value="smallAmountFood">食少 ทานอาหารได้น้อย</option>
+        
+    </select><span><span>
+
+
+         <select id="kouwei"multiple>
+         <option value="">-- 🔍รสชาติที่ปาก ช่วงนี้เป็นอย่างไรบ้างครับ-ค่ะ(问口味) --</option>
+        <option value="normal">ปกติ</option>
+        <option value="ปากจืด ปากกร่อย口淡">口淡 ปากจืด ปากกร่อย</option>
+       	<option value="ปากขม 口苦">口苦 ปากขม</option>
+        <option value="ปากรสชาติหวาน 口甜">口甜 ปากรสชาติหวาน</option>
+        <option value="ปากรสชาติเปรี้ยว 口酸">口酸 ปากรสชาติเปรี้ยว</option>
+        <option value="ปากรสชาติฝาดๆ 口涩">口涩 ปากรสชาติฝาดๆ</option>
+        <option value="ปากเหนียวๆ 口粘腻">口粘腻 ปากเหนียวๆ</option>
+       
+
+
+        
+    </select><span><span>
+
+         <select id="sleepType"multiple>
+         <option value="">-- 🔍ช่วงนี้นอนหลับเป็นอย่างไรครับ-ค่ะ (问睡眠) How have you been sleeping lately?--</option>
+        <option value="ปกติ正常">ปกติ正常</option>
+        <option value="ตื่นง่าย ตื่นบ่อย早起">早起 ตื่นง่าย ตื่นบ่อย</option>
+        <option value="ตื่นนอนกลางดึก深夜起床">深夜起床 ตื่นนอนกลางดึก</option>
+        <option value="นอนหลับไม่พอ不够">不够 นอนหลับไม่พอ</option>
+        <option value="หลังจากตื่นอาการไม่สดชื่น起后不爽">起后不爽 หลังจากตื่นอาการไม่สดชื่น</option>
+        <option value="ง่วงบ่อย ง่วงเยอะ多困">多困 ง่วงบ่อย ง่วงเยอะ</option>
+    </select><span><span>
+         <select id="urinationType"multiple>
+        <option value="">-- 🔍ช่วงนี้การปัสสาวะเป็นอย่างไรครับ-ค่ะ(排尿)   --</option>
+        <option value="normalUrine">ปกติ无</option>
+        <option value="ปัสสาวะไส清">清 ปัสสาวะไส</option>
+        <option value="ปัสสาวะยาว长">长 ปัสสาวะยาว</option>
+        <option value="ปัสสาวะสั้น短">短 ปัสสาวะสั้น</option>
+        <option value="ปัสสาวะร้อนๆ热">热 ปัสสาวะร้อนๆ</option>
+        <option value="ปัสสาวะสีเหลือง黄色">黄色 ปัสสาวะสีเหลือง</option>
+        <option value="ปัสสาวะมีอาการปวดร่วมด้วย疼痛">疼痛 ปัสสาวะมีอาการปวดร่วมด้วย</option>
+        <option value="ปัสสาวะปวดแบบเข็มทิ่ม刺痛">刺痛 ปัสสาวะปวดแบบเข็มทิ่ม</option>
+        <option value="ปัสสาวะปวดแบบรำคาญ隐痛">隐痛 ปัสสาวะปวดแบบรำคาญ</option>
+        <option value="ปริมาณปัสสาวะเยอะ尿量增多">尿量增多 ปริมาณปัสสาวะเยอะ</option>
+        <option value="ปริมาณปัสสาวะน้อย尿量减少">尿量减少 ปริมาณปัสสาวะน้อย</option>
+        <option value="ปัสสาวะไหลโดยไม่รู้ตัว遗尿">遗尿 ปัสสาวะไหลโดยไม่รู้ตัว</option>
+        <option value="กลั้นปัสสาวะไม่ได้小便失禁">小便失禁 กลั้นปัสสาวะไม่ได้</option>
+    </select><span><span>
+        <select id="stoolType"multiple>
+        <option value="">-- 🔍ช่วงนี้การขับถ่ายเป็นอย่างไรครับ-ค่ะ (排便) How have your bowel movements been lately?--</option>
+        <option value="normalStool">ปกติ无</option>
+        <option value="ถ่ายอุจจาระมาก泄泻">  ถ่ายอุจจาระมาก泄泻</option>
+        <option value="ถ่ายอุจจาระบ่อยขึ้น大便次数增多"> 大便次数增多 ถ่ายอุจจาระบ่อยขึ้น</option>
+        <option value="ลักษณะอุจจาระเหลว便质稀薄">便质稀薄 ลักษณะอุจจาระเหลว</option>
+        <option value="ท้องเสีย อุจจาระเป็นน้ำ泄泻如水样">泄泻如水样 ท้องเสีย อุจจาระเป็นน้ำ</option>
+        <option value="อุจจาระเหลไม่เป็นก้อน溏结不调">溏结不调 อุจจาระเหลไม่เป็นก้อน</option>
+        <option value="อุจจาระเหลว便质稀薄如鸭便"> 便质稀薄如鸭便 อุจจาระเหลว</option>
+        <option value="อุจจาระเมื่ออารมณ์มากระทบ泄泻与情志有关">泄泻与情志有关 อุจจาระเมื่ออารมณ์มากระทบ</option>
+        <option value="อุจจาระแบบอาหารยังไม่ย่อย完谷不化">完谷不化 อุจจาระแบบอาหารยังไม่ย่อย</option>
+        <option value="ถ่ายอุจจาระน้อย便秘">  ถ่ายอุจจาระน้อย便秘</option>
+        <option value="อุจจาระแล้วยังรู้สึกไม่ค่อยดี排便不爽">排便不爽 อุจจาระแล้วยังรู้สึกไม่ค่อยดี</option>
+        <option value="ความถี่ในการถ่ายลดลง便次减少">便次减少 ความถี่ในการถ่ายลดลง</option>
+        <option value="ถ่ายอุจจาระลำบาก排便困难">排便困难 ถ่ายอุจจาระลำบาก</option>
+        <option value="อุจจาระแห้ง แข็ง便质干燥">便质干燥 อุจจาระแห้ง แข็ง</option>
+        <option value="ใช้เวลาในการถ่ายนาน排便时间挺长">排便时间挺长 ใช้เวลาในการถ่ายนาน</option>
+
+        
+
+        
+        
+       
+        
+        
+        
+        
+</select><br><br>
+         
+<label for="symptomType">3.เลือก舌苔脉象🧬:</label><br>
+    <select id="pulseCharacteristics" multiple>
+     <option value="">-- 🔍ขอจับชีพจรหน่อยครับ-ค่ะ(脉象) Let me check your pulse. --</option>
+      	<option value="ชีพจรเต้นเร็ว"> 数脉 ชีพจรเต้นเร็ว </option>
+        <option value="ชีพจรเต้นช้า">迟脉 ชีพจรเต้นช้า </option>
+        <option value="ชีพจรเต้นเนิบช้า">缓脉 ชีพจรเต้นเนิบช้า </option>
+        <option value="ชีพจรลอย">浮脉 ชีพจรลอย </option>
+        <option value="ชีพจรจม">沉脉 ชีพจรจม </option>
+        <option value="ชีพจรพร่องไม่มีแรง">虚脉 ชีพจรพร่องไม่มีแรง </option>
+        <option value="ชีพจรแกร่ง">实脉 ชีพจรแกร่ง </option>
+        <option value="ชีพจรลื่น">滑脉 ชีพจรลื่น </option>
+        <option value="ชีพจรติดขัด"> 涩脉 ชีพจรติดขัด</option>
+        <option value="xianmai">弦脉 ชีพจรตึง</option>
+        <option value="ชีพจรใหญ่มีพลัง"> 洪脉 ชีพจรใหญ่มีพลัง </option>
+        <option value="ชีพจรเล็ก">细脉 ชีพจรเล็ก </option>
+        <option value="luomai">弱脉 ชีพจรลั่วม้าย  </option>
+        <option value="ชีพจรตึงแน่น">紧脉 ชีพจรตึงแน่น </option>
+        <option value="jiemai"> 结脉 ชีพจรหยุดไม่เป็นจังหวะ</option>
+        <option value="daimai"> 代脉 ชีพจรหยุดแบบเป็นจังหวะ</option>
+    </select><br>
+  
+    <select id="tongueColor" multiple>
+        <option value="">-- 🔍ขอดูสีของลิ้นหน่อยครับ-ค่ะ(舌色)🎨 Let me see the color of your tongue.ห --</option>
+        <option value="normal">正常舌 สีลิ้นปกติ</option>
+        <option value="hongse">红舌 สีลิ้นแดง</option>
+        <option value="สีลิ้นแดงเข้ม">红绛舌 สีลิ้นแดงเข้ม</option>
+   <option value="ลิ้นดูขาวซีด">淡白舌 ลิ้นดูขาวซีด </option>
+<option value="ลิ้นเป็นสีลิ้นม่วง"> 青紫舌 ลิ้นเป็นสีลิ้นม่วง </option>
+    </select><span><span>
+    
+    <select id="tongueFeature" multiple>
+         <option value="">-- 🔍ขอดูลักษณะของลิ้นหน่อยครับ-ค่ะ(舌状态)🎨 --</option>
+        <option value="ลิ้นใหญ่"> 胖大舌 ลิ้นใหญ่</option>
+        <option value="ลิ้นมีรอยแตก">裂纹舌 ลิ้นมีรอยแตก</option>
+        <option value="มีรอยฟันที่ขอบลิ้น">齿痕舌 มีรอยฟันที่ขอบลิ้น</option>
+        <option value="ลิ้นใหญ่นุ่ม">胖嫩舌 ลิ้นใหญ่นุ่ม</option>
+        <option value="ลิ้นมีเลือดคลั่ง">瘀舌 ลิ้นมีเลือดคลั่ง</option>
+        <option value="ลิ้นบวมใหญ่คับปาก">肿胀满口舌 ลิ้นบวมใหญ่คับปาก</option>
+        <option value="ลิ้นขาดสารน้ำ">少津舌 ลิ้นขาดสารน้ำ</option>
+        <option value="ลิ้นมีจุดเเดงๆ"> 点剌舌 ลิ้นมีจุดเเดงๆ</option>
+    </select><span><span>
+    
+    
+    <select id="tongueCoating" multiple>
+       <option value="">-- 🔍ขอดูลักษณะของฝ้าหน่อยครับ-ค่ะ(苔色/苔状态) --</option>
+        <option value="normal">正常苔 ฝ้าปกติ</option>
+        <option value="ฝ้าเหนียว">腻苔 ฝ้าเหนียว</option>
+        <option value="ฝ้าหนา">厚苔 ฝ้าหนา</option>
+        <option value="ลิ้นมีฝ้าบาง">薄苔 ลิ้นมีฝ้าบาง</option>
+        <option value="ฝ้าเหลือง">黄色苔 ฝ้าเหลือง</option>
+        <option value="ลิ้นมีฝ้าขาว">白苔 ลิ้นมีฝ้าขาว</option>
+        <option value="ฝ้าแห้งกระด้าง">燥苔 ฝ้าแห้งกระด้าง</option>
+        <option value="ฝ้ามีรอยแตก">裂苔 ฝ้ามีรอยแตก</option>
+        <option value="ฝ้าแห้ง">干苔 ฝ้าแห้ง</option>
+        <option value="ฝ้าสีดำเทา">灰黑苔 ฝ้าสีดำเทา</option>
+    </select>
+        <br><br>
+        
+        
+<style>
+    select[multiple] {
+        width: 550px; /* ขนาดของกรอบ */
+        height: 110px; /* ความสูงของกรอบ */
+        overflow-y: auto; /* แสดง scrollbar เมื่อเลือกหลายตัว */
+    }
+</style>
+  
+
+    <button onclick="analyzeSymptomsAndHealth(event)">วิเคราะห์</button>
+    <button onclick="resetForm()">รีเซ็ต</button>
+    <button onclick="submitData()">ส่งข้อมูล</button>
+    <div id="result"></div>
+    <div id="barChartContainer">
+        <canvas id="healthBarChart"></canvas>
+    </div>
+    
+    <script>
+    let healthChart = null;
+
+function getSelectedValues(selectElement) {
+    return Array.from(selectElement.selectedOptions).map(option => option.value);
+}
+
+//หน้าส่งไปpdf//
+
+function submitData() {
+    function getSelectValues(id) {
+        return document.getElementById(id)?.selectedOptions ? 
+               Array.from(document.getElementById(id).selectedOptions).map(option => option.value).join(",") : "";
+    }
+  // ดึงค่าจาก select elements
+const symptomType = getSelectValues("symptomType");
+const symptomDurationValues = getSelectValues("symptomDuration");
+const positionValues = getSelectValues("PositionType");
+const temperatureSymptom = getSelectValues("temperatureSymptom");
+const sweatType = getSelectValues("sweatType");
+const feverValues = getSelectValues("feverType");
+const headacheTypeValues = getSelectValues("headacheType");
+const moodTypeValues = getSelectValues("moodType");
+const appetiteTypeValues = getSelectValues("appetiteType");
+const sleepTypeValues = getSelectValues("sleepType");
+const urinationTypeValues = getSelectValues("urinationType");
+const stoolTypeValues = getSelectValues("stoolType");
+const pulseCharacteristicsValues = getSelectValues("pulseCharacteristics");
+const tongueColorValues = getSelectValues("tongueColor");
+const tongueFeatureValues = getSelectValues("tongueFeature");
+const tongueCoatingValues = getSelectValues("tongueCoating");
+const kouweiValues = getSelectValues("kouwei");
+
+
+  // เก็บข้อมูลใน LocalStorage
+  localStorage.setItem("symptomType", symptomType);
+  localStorage.setItem("symptomDuration", symptomDurationValues);
+  localStorage.setItem("PositionType", positionValues);
+  localStorage.setItem("temperatureSymptom", temperatureSymptom);
+    localStorage.setItem("sweatType", sweatType);
+    localStorage.setItem("feverType", feverValues);
+    localStorage.setItem("headacheType", headacheTypeValues);
+    localStorage.setItem("moodType", moodTypeValues);
+    localStorage.setItem("appetiteType", appetiteTypeValues);
+    localStorage.setItem("sleepType", sleepTypeValues);
+    localStorage.setItem("urinationType", urinationTypeValues);
+    localStorage.setItem("stoolType", stoolTypeValues);
+    localStorage.setItem("pulseCharacteristics", pulseCharacteristicsValues);
+    localStorage.setItem("tongueColor", tongueColorValues);
+    localStorage.setItem("tongueFeature", tongueFeatureValues);
+    localStorage.setItem("tongueCoating", tongueCoatingValues);
+    localStorage.setItem("kouwei", kouweiValues);
+
+  // ไปยังหน้าใหม่
+      window.location.href = "ap.php";
+}
+
+
+function generatePDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    html2canvas(document.body).then(canvas => {
+        const imgData = canvas.toDataURL("image/png");
+        const imgWidth = 210; // ขนาด A4 (mm)
+        const imgHeight = (canvas.height * imgWidth) / canvas.width; 
+
+        doc.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+        doc.save("วิเคราะห์สุขภาพ.pdf");
+       
+
+    });
+
+        }
+        
+        function analyzeSymptomsAndHealth(event) {
+            event.preventDefault();  // ป้องกันการรีเฟรชหน้าเว็บ
+
+            const pulse = getSelectedValues(document.getElementById('pulseCharacteristics'));
+            const tongueColors = getSelectedValues(document.getElementById('tongueColor'));
+            const tongueFeatures = getSelectedValues(document.getElementById('tongueFeature'));
+            const tongueCoatings = getSelectedValues(document.getElementById('tongueCoating'));
+            const sweatTypes = getSelectedValues(document.getElementById('sweatType'));
+            const headacheType = getSelectedValues(document.getElementById('headacheType'));
+            const phlegmType = getSelectedValues(document.getElementById('mucusType'));
+            const nasalMucusType = getSelectedValues(document.getElementById('mucusType2'));
+            const temperatureSymptom = getSelectedValues(document.getElementById('temperatureSymptom'));
+            const feverType = getSelectedValues(document.getElementById('feverType'));
+            const moodType = getSelectedValues(document.getElementById('moodType'));
+            const sleepType = getSelectedValues(document.getElementById('sleepType'));
+            const urinationType = getSelectedValues(document.getElementById('urinationType'));
+            const stoolType = getSelectedValues(document.getElementById('stoolType'));
+            const appetiteType = getSelectedValues(document.getElementById('appetiteType'));
+             const kouwei = getSelectedValues(document.getElementById('kouwei'));
+            
+            
+            
+            let disease = "";
+            let syndrome = "";
+            let confidence = 0;
+            let syndromePercentages = {
+     "กลุ่มอาการภายนอก 表证": 0,"กลุ่มอาการภายใน 里证": 0, "กลุ่มอาการร้อน 热证": 0, "กลุ่มอาการเย็น 寒证": 0, "กลุ่มอาการพร่อง 虚证": 0,
+    "กลุ่มอาการแกร่ง 实证": 0, "หัวใจ 心": 0, "กลุ่มอาการตับ 肝证": 0, "กลุ่มอาการม้าม 脾证": 0, "ปอด 肺": 0, "ไต 肾": 0, "ถุงน้ำดี 胆": 0, "ลำไส้เล็ก 小肠": 0,
+    "ลำไส้ใหญ่ 大肠": 0,"กระเพาะปัสสาวะ 膀胱": 0,"เยื่อหุ้มใจ 心包": 0,"กลุ่มอาการกระเพาะ 胃证": 0,"กลุ่มอาการเลือดพร่อง 血虚证": 0,"กลุ่มอาการชี่ติดขัด 气滞": 0,
+    "กลุ่มอาการความชื้น 湿证": 0,"กลุ่มอาการร้อนชื้น 湿热证": 0,"กลุ่มอาการลม 风证": 0,"กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证": 0,"กลุ่มอาการที่เกิดจากเสมหะ 痰证": 0,"กลุ่มอาการภายนอกเย็น 表寒证": 0,
+    "กลุ่มอาการภายนอกร้อน 表热证": 0,"กลุ่มอาการภายในร้อน 里热证": 0,"กลุ่มอาการภายในเย็น 里寒证": 0,"กลุ่มอาการหยางแกร่ง 阳实证": 0,"กลุ่มอาการไตหยางพร่อง 肾阳虚证": 0,
+    "กลุ่มอาการไตอินพร่อง 肾阴虚证": 0,"กลุ่มอาการม้ามพร่อง 脾虚证": 0,"กลุ่มอาการปั่นเปี่ยวปั่นหลี่ 半表半里证": 0,"โรคมาลาเรีย 疟疾": 0,"โรคเวินปิ่ง 温病": 0,
+    "กลุ่มอาการชี่พร่อง 气虚证": 0,"กลุ่มอาการหยางพร่อง 阳虚证": 0,"กลุ่มอาการอินพร่อง 阴虚证": 0,"กลุ่มอาการตับเเละถุงน้ำดีมีไฟร้อน 肝胆火热": 0,"กลุ่มอาการร้อนชื้นทำลายม้าม 湿热蕴脾": 0,
+    "กลุ่มอาการอาหารคั้งค้างที่กระเพาะอาหาร 食滞于胃": 0,"กลุ่มอาการปอด กระเพาะมีความร้อน 肺胃伏热": 0 ,"กลุ่มอาการ 胆郁痰扰": 0,"กลุ่มอาการไตชี่พร่อง 肾气虚证": 0
+};
+
+
+
+          // วิเคราะห์ชีพจร
+            pulse.forEach(p => {
+                if (p === 'ชีพจรเต้นเร็ว') {
+                    disease += "1.数脉 :ชีพจรเต้นเร็ว อาจมีภาวะกลุ่มอาการร้อน 热证 หรือกลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ร้อนสูง อาการพร่อง หรือร้อนแกร่ง: อาจทำให้เกิดอาการกระสับกระส่าย ท้องผูก หรือปวดศีรษะ<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                    
+                } else if (p === 'ชีพจรจม') {
+                    disease += "1.沉脉 :ชีพจรจม อาจมีภาวะกลุ่มอาการภายใน 里证 หรือกลุ่มอาการพร่อง 虚证 <br>";
+                    syndrome += "ภาวะอวัยวะภายในอ่อนแอ(里证)<br>";
+                    syndromePercentages["กลุ่มอาการภายใน 里证"] += 25;
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                } else if (p === 'ชีพจรเต้นเนิบช้า') {
+                    disease += "1.缓脉 :ชีพจรเต้นเนิบช้า อาจมีภาวะกลุ่มอาการความชื้น 湿证，กลุ่มอาการพร่อง 虚证，กลุ่มอาการม้าม 脾证 <br>";
+                    syndrome += "ภาวะอวัยวะภายในอ่อนแอ(里证)<br>";
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    
+                 } else if (p === 'ชีพจรเต้นช้า') {
+                    disease += "1.迟脉 :ชีพจรเต้นช้า อาจมีภาวะกลุ่มอาการภายในเย็น 里寒证 <br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                     syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+
+
+                 } else if (p === 'ชีพจรลื่น') {
+                    disease += "1.滑脉 :ชีพจรลื่น อาจเกิดจากกลุ่มอาการที่เกิดจากเสมหะ 痰证，กลุ่มอาการความชื้น 湿证，อาหารค้าง (食积) หรือภาวะตั้งครรภ์<br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการแกร่ง 实证"] += 25;
+
+                 } else if (p === 'ชีพจรใหญ่มีพลัง') {
+                    disease += "1.洪脉 :ชีพจรใหญ่มีพลัง อาจเกิดจากกลุ่มอาการร้อน 热证<br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                } else if (p === 'ชีพจรเล็ก') {
+                    disease += "1.细脉 :ชีพจรเล็ก อาจภาวะกลุ่มอาการพร่อง 虚证，กลุ่มอาการเลือดพร่อง 血虚证หรือกลุ่มอาการชี่พร่อง 气虚证,กกลุ่มอาการอินพร่อง 阴虚证<br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+
+                 } else if (p === 'ชีพจรตึงแน่น') {
+                    disease += "1.紧脉 :ชีพจรตึงแน่น อาจเกิดจากกลุ่มอาการเย็น 寒证，กลุ่มอาการลม 风证，กลุ่มอาการแกร่ง 实证<br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;
+                    syndromePercentages["กลุ่มอาการแกร่ง 实证"] += 25;
+
+                } else if (p === 'ชีพจรลอย') {
+                    disease += "1.浮脉 :ชีพจรลอย อาจเกิดกลุ่มอาการภายนอก 表证，กลุ่มอาการลม 风证 <br>";
+                    syndrome += "ไข้ หรือภาวะที่เกี่ยวข้องกับภายนอก: อาจเกิดอาการหนาวสั่นหรือเหงื่อออกมาก<br>";
+                    syndromePercentages["กลุ่มอาการภายนอก 表证"] += 25;
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;
+                     
+                } else if (p === 'ชีพจรติดขัด') {
+                    disease += "1.涩脉 :ชีพจรติดขัด อาจเกิดกกลุ่มอาการชี่ติดขัด 气滞，กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证，กลุ่มอาการเลือดพร่อง 血虚证，กลุ่มอาการที่เกิดจากเสมหะ 痰证 <br>";
+                    syndrome += "กลุ่มติดขัด<br>";
+                    syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+
+                } else if (p === 'xianmai') {
+                    disease += "1.弦脉 ชีพจรตึง อาจเกิดจากกลุ่มอาการที่เกิดจากเสมหะ 痰证，กลุ่มอาการตับ 肝证，กลุ่มอาการถุงน้ำดี 胆证,กลุ่มอาการความชื้น 湿证<br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                    syndromePercentages["ถุงน้ำดี 胆"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการตับ 肝证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    
+
+                } else if (p === 'luomai') {
+                    disease += "1.弱脉 ชีพจรลั่วม้าย อาจเกิดจากกลุ่มอาการหยางพร่อง 阳虚,กลุ่มอาการชี่พร่อง 气虚,กลุ่มอาการเลือดพร่อง 血虚<br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+
+
+                   } else if (p ==='jiemai') {
+                    disease += "1.结脉 ชีพจรหยุดไม่เป็นจังหวะ อาจเกิดจากกลุ่มอาการเย็น 寒证,กลุ่มอาการเสมหะ 痰证,กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证,กลุ่มอาการเลือดพร่อง 血虚<br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+
+                       } else if (p ==='daimai') {
+                    disease += "1.代脉 ชีพจรหยุดแบบเป็นจังหวะ อาจเกิดจากกลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndrome += "เย็นแกร่ง หรือร่างกายขาดความอบอุ่น: อาจทำให้เกิดอาการหนาวสั่น ปวดข้อ หรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+
+                } // เพิ่มการตรวจสอบชีพจรอื่น ๆ เช่น 'deep', 'weak' เป็นต้น
+            });
+
+           // วิเคราะห์สีลิ้น
+            tongueColors.forEach(t => {
+                if (t === 'ลิ้นเป็นสีลิ้นม่วง') {
+                    disease += "2.青紫舌 : ลิ้นเป็นสีลิ้นม่วง อาจเกิดจากภาวะกลุ่มอาการเลือดคั่ง 血瘀证/瘀血证,กลุ่มอาการชี่ติดขัด 气滞,กลุ่มอาการเย็น 寒证,กลุ่มอาการร้อน 热证<br>";
+                    syndrome += "ร้อนสูง: อาจทำให้เกิดอาการท้องผูกหรือปวดหัว<br>";
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;   
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+
+
+                } else if (t === 'สีลิ้นแดงเข้ม') {
+                    disease += "2.红绛舌 สีลิ้นแดงเข้ม อาจมีภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการแกร่ง 实证<br>";
+                    syndrome += "ร้อนสูง: อาจทำให้เกิดอาการท้องผูกหรือปวดหัว<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการแกร่ง 实证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    
+
+                } else if (t === 'hongse') {
+                    disease += "2.红舌 ลิ้นสีแดง อาจเกิดจากกลุ่มอาการร้อน 热证,กลุ่มอาการอินพร่อง 阴虚证<br>";
+                    syndrome += "ร้อนสูง: อาจทำให้เกิดอาการท้องผูกหรือปวดหัว<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+               
+
+                
+                 } else if (t === 'ลิ้นดูขาวซีด') {
+                    disease += "2.淡白舌 : ลิ้นดูขาวซีด อาจเกิดจากกลุ่มอาการหยางพร่อง 阳虚证,กลุ่มอาการเลือดพร่อง 血虚证,กลุ่มอาการชี่พร่อง 气虚证 <br>";
+                    syndrome += "ร้อนสูง: อาจทำให้เกิดอาการท้องผูกหรือปวดหัว<br>";
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;                 
+                }
+                
+                
+            });
+
+
+           // วิเคราะห์ลักษณะของลิ้น
+            tongueFeatures.forEach(t => {
+                if (t === 'ลิ้นใหญ่') {
+                    disease += "3.胖大舌 : ลิ้นใหญ่ อาจเกิดจากกกลุ่มอาการที่เกิดจากเสมหะ 痰证,กลุ่มอาการความชื้น 湿证,กลุ่มอาการหยางพร่อง 阳虚证<br>";
+                    syndrome += "ขาดความชุ่มชื้นหรือความร้อนในร่างกาย: อาจทำให้เกิดอาการท้องผูกหรือกระหายน้ำ<br>";
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    
+                } else if (t === 'ลิ้นมีรอยแตก') {
+                    disease += "3.裂纹舌 : ลิ้นมีรอยแตก อาจเป็นกลุ่มอาการร้อน 热证,กลุ่มอาการอินพร่อง 阴虚证,กลุ่มอาการเลือดพร่อง 血虚证,กลุ่มอาการม้าม 脾证,กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ขาดน้ำหรือเลือดไม่ดี: อาจทำให้เกิดอาการปากแห้งหรือมึนศีรษะ<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                 } else if (t === 'มีรอยฟันที่ขอบลิ้น') {
+                    disease += "3.齿痕舌 มีรอยฟันที่ขอบลิ้น อาจมีภาวะกลุ่มอาการชี่พร่อง 气虚证,กลุ่มอาการม้าม 脾证,กลุ่มอาการความชื้น 湿证,กลุ่มอาการหยางพร่อง 阳虚证,กลุ่มอาการที่เกิดจากเสมหะ 痰证<br>";
+                    syndrome += "ขาดน้ำหรือเลือดไม่ดี: อาจทำให้เกิดอาการปากแห้งหรือมึนศีรษะ<br>";
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                      syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                       syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                       syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                       syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+
+                } else if (t === 'ลิ้นใหญ่นุ่ม') {
+                    disease += "3.胖嫩舌 ลิ้นใหญ่นุ่ม อาจมีภาวะกลุ่มอาการที่เกิดจากเสมหะ 痰证,กลุ่มอาการหยางพร่อง 阳虚证,กลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndrome += "ขาดน้ำหรือเลือดไม่ดี: อาจทำให้เกิดอาการปากแห้งหรือมึนศีรษะ<br>";
+                      syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+                    
+                    
+
+
+                } else if (t === 'ลิ้นมีเลือดคลั่ง') {
+                    disease += "3.瘀舌 ลิ้นมีเลือดคลั่ง อาจมีภาวะกลุ่มอาการเลือดคั่ง 血瘀证/瘀血证,กลุ่มอาการชี่ติดขัด 气滞,กลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndrome += "ขาดน้ำหรือเลือดไม่ดี: อาจทำให้เกิดอาการปากแห้งหรือมึนศีรษะ<br>";
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+
+                 } else if (t === 'moist') {
+                    disease += "3.湿润舌 สุขภาพโดยรวมดี ระบบไหลเวียนน้ำปกติ<br>";
+                    syndrome += "ขาดน้ำหรือเลือดไม่ดี: อาจทำให้เกิดอาการปากแห้งหรือมึนศีรษะ<br>";
+
+                      syndromePercentages["ปกติ"] += 25;
+                } else if (t === 'ลิ้นบวมใหญ่คับปาก') {
+                    disease += "3.肿胀满口舌 ลิ้นบวมใหญ่คับปาก อาจมีภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการที่เกิดจากเสมหะ 痰证<br>";
+                    syndrome += "ขาดน้ำหรือเลือดไม่ดี: อาจทำให้เกิดอาการปากแห้งหรือมึนศีรษะ<br>";
+                      syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                      syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                      syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                      syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                      syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+
+                 } else if (t === 'ลิ้นขาดสารน้ำ') {
+                    disease += "3.少津舌 ลิ้นขาดสารน้ำ อาจมีภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการอินพร่อง 阴虚证<br>";
+                    syndrome += "ขาดน้ำหรือเลือดไม่ดี: อาจทำให้เกิดอาการปากแห้งหรือมึนศีรษะ<br>";
+                      syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                      syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                      syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                
+                    } else if (t === 'ลิ้นมีจุดเเดงๆ') {
+                    disease += "3.点剌舌 ลิ้นมีจุดเเดงๆ อาจมีภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการภายในร้อน 里热证,กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证<br>";
+                    syndrome += "ขาดน้ำหรือเลือดไม่ดี: อาจทำให้เกิดอาการปากแห้งหรือมึนศีรษะ<br>";
+                      syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                      syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                      syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                }
+            });
+
+            // วิเคราะห์ฝ้าลิ้น
+            tongueCoatings.forEach(t => {
+                if (t === 'ฝ้าเหนียว') {
+                    disease += "4.腻苔 : ฝ้าเหนียว อาจเกิดจากกลุ่มอาการที่เกิดจากเสมหะ 痰证,กลุ่มอาการความชื้น 湿证,กลุ่มอาการภายใน 里证<br>";
+                    syndrome += "เสมหะ: อาจทำให้เกิดอาการจุกเสียดหรือท้องอืด<br>";
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายใน 里证"] += 25;
+                } else if (t === 'ฝ้าหนา') {
+                    disease += "4.厚苔 : ฝ้าหนา อาจบ่งบอกถึงกลุ่มอาการความชื้น 湿证,กลุ่มอาการที่เกิดจากเสมหะ 痰证,อาหารคั่ง (食积)<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                } else if (t === 'normal') {
+                    disease += "4.正常苔 ฝ้าปกติ สุขภาพทั่วไปดี<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+                    syndromePercentages["ปกติ"] += 25;
+                } else if (t === 'ลิ้นมีฝ้าบาง') {
+                    disease += "4.薄苔 ลิ้นมีฝ้าบาง อาจมีภาวะกลุ่มอาการภายนอก 表证<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการภายนอก 表证"] += 25;
+                } else if (t === 'ฝ้าเหลือง') {
+                    disease += "4.黄色苔 ฝ้าเหลือง อาจบ่งบอกถึงภาวะกลุ่มอาการภายในร้อน 里热证,กลุ่มอาการร้อนชื้น 湿热证<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+                  } else if (t === 'ลิ้นมีฝ้าขาว') {
+                    disease += "4.白苔 ลิ้นมีฝ้าขาว อาจเกิดจากภาวะกลุ่มอาการเย็น 寒证,กลุ่มอาการภายนอก 表证,กลุ่มอาการม้าม 脾证,กลุ่มอาการกระเพาะ 胃证,กลุ่มอาการเย็น 寒证<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายนอก 表证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    syndromePercentages["กลุ่มอาการกระเพาะ 胃证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+
+                } else if (t === 'ฝ้าแห้งกระด้าง') {
+                    disease += "4.燥苔 ฝ้าแห้งกระด้าง อาจบ่งบอกถึงภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการอินพร่อง 阴虚证,กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+
+                } else if (t === 'ฝ้ามีรอยแตก') {
+                    disease += "4.裂苔 ฝ้ามีรอยแตก อาจบ่งบอกถึงภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการหยินพร่อง 阴虚证,กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+
+                   } else if (t === 'ฝ้าแห้ง') {
+                    disease += "4.干苔 ฝ้าแห้ง อาจมีภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการหยินพร่อง 阴虚证,กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+					syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                 } else if (t === 'ฝ้าสีดำเทา') {
+                    disease += "4.灰黑苔 ฝ้าสีดำเทา อาจบ่งบอกถึงภาวะกลุ่มอาการเย็น 寒证,กลุ่มอาการอินพร่อง 阴虚证,กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ระบบย่อยอาหารไม่ดี: อาจทำให้เกิดอาการท้องผูกหรือท้องเสีย<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                }
+            });
+
+           // วิเคราะห์เหงื่อ
+            sweatTypes.forEach(s => {
+                if (s === 'เหงื่อออกเองตอนกลางวัน自汗') {
+                    disease += "5.自汗 : เหงื่อออกตอนกลางวัน อาจเกิดจากกลุ่มอาการชี่พร่อง 气虚证,กลุ่มอาการหยางพร่อง 阳虚证<br>";
+                    syndrome += "หยางพร่อง: อาจทำให้เกิดอาการเหนื่อยล้า หรือหงุดหงิด<br>";
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+
+                } else if (s === 'เหงื่อออกเองตอนกลางคืน(ระหว่างนอนหลับ)盗汗') {
+                    disease += "5.盗汗 เหงื่อออกเองตอนกลางคืน(ระหว่างนอนหลับ) อาจบ่งบอกถึงภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการอินพร่อง 阴虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+
+                } else if (s === 'ปกติ无') {
+                    disease += "5.ปกติ无<br>";
+                    syndrome += "ปกติ无<br>";
+                    syndromePercentages["ปกติ"] += 25;
+
+                 } else if (s === 'เหงื่อออกแบบเย็น凉汗') {
+                    disease += "5.凉汗 เหงื่อออกแบบเย็น “ตัวเย็น มือเท้าเย็น หน้ามืดง่าย”อาจทำให้เกิดกลุ่มอาการหยางพร่อง 阳虚证,กลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดกลุ่มอาการหยางพร่อง 阳虚证,กลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+
+                  } else if (s === 'เหงื่อออกแบบร้อน热汗') {
+                    disease += "5.热汗 เหงื่อออกแบบร้อน “ไข้สูง ร้อนภายใน 渴กระหายน้ำ” อาจทำให้เกิดกลุ่มอาการภายในร้อน 里热证 <br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดกลุ่มอาการภายในร้อน 里热证<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                 } else if (s === 'เหงื่อออกที่มือ-เท้า手足发汗') {
+                    disease += "5.手足发汗 เหงื่อออกที่มือ-เท้า อาจทำให้เกิดกลุ่มอาการกระเพาะ 胃证,กลุ่มอาการม้าม 脾证,กลุ่มอาการพร่อง 虚证,กลุ่มอาการร้อน 热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการกระเพาะ 胃证"] += 25;
+                     syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                     syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                     syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+
+                 } else if (s === 'มีเหงื่อออกที่หน้าอก心胸发汗') {
+                    disease += "5.心胸发汗 มีเหงื่อออกที่หน้าอก  “ใจสั่น นอนไม่หลับ อ่อนเพลีย”อาจทำให้เกิดกลุ่มอาการพร่อง 虚证,กลุ่มอาการหัวใจ 心证,กลุ่มอาการไต 肾证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                     syndromePercentages["หัวใจ 心"] += 25;
+                     syndromePercentages["ไต 肾"] += 25;
+
+                    } else if (s === 'เหงื่อออกเป็นสีเหลือง黄汗') {
+                    disease += "5.黄汗 เหงื่อออกเป็นสีเหลือง “ชื้นร้อนสะสม มีกลิ่นตัว กลิ่นเหม็น”อาจทำให้เกิดกลุ่มอาการภายในร้อน 里热证,กลุ่มอาการความชื้น 湿证,กลุ่มอาการลม 风证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                     syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                     syndromePercentages["กลุ่มอาการลม 风证"] += 25;
+
+                }
+            });
+
+   // วิเคราะห์ปวด
+            headacheType.forEach(s => {
+                if (s === 'noPain') {
+                    disease += "6.ปกติ<br>";
+                    syndrome += "ปกติ<br>";
+                    syndromePercentages["ปกติ"] += 25;
+
+                } else if (s === 'ปวดแบบเข็มทิ่ม刺痛') {
+                    disease += "6.刺痛 ปวดแบบเข็มทิ่ม อาจเกิดจากภาวะกลุ่มอาการเลือดคั่ง 血瘀证/瘀血证,กลุ่มอาการชี่ติดขัด 气滞<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+                    
+                } else if (s === 'ปวดแบบรำคาญ隐痛') {
+                    disease += "6.隐痛 ปวดแบบรำคาญ อาการปวดตื้อ ๆ ไม่รุนแรง อาจเกิดจากภาวะกลุ่มอาการพร่อง 虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+
+
+
+
+                 } else if (s === 'เดี่ยวเป็นเดี๋ยวหาย反复') {
+                    disease += "6.反复 “มักเป็น ๆ หาย ๆ เวลาร่างกายอ่อนเพลีย” อาจเกิดจากภาวะกลุ่มอาการพร่อง 虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+
+
+
+                  } else if (s === 'ได้รับความเย็นแล้วอาการหนักขึ้น着凉发作') {
+                    disease += "6.着凉发作 ได้รับความเย็นแล้วอาการหนักขึ้น อาจเกิดจากภาวะกลุ่มอาการพร่อง 虚证,ภายในเย็น里寒证,กลุ่มอาการหยางพร่อง阳虚证,กลุ่มอาการเลือดพร่อง血虚证,กลุ่มอาการเย็น寒证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+
+
+                  } else if (s === 'ได้รับความร้อนแล้วอาการหนักขึ้น着热发作') {
+                    disease += "着热发作 ได้รับความร้อนแล้วอาการหนักขึ้น “อาการแย่ลงเมื่อเจออากาศร้อนหรือไข้” อาจเกิดจากภาวะกลุ่มอาการพร่อง 虚证,กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                } else if (s === 'ตอนเช้าๆอาการจะปวดมาก白天发作') {
+                    disease += "6.白天发作 ตอนเช้าๆอาการจะปวดมาก อาจเกิดจากภาวะกลุ่มอาการหยางไม่กระจาย，กลุ่มอาการชี่ติดขัด 气滞<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+
+                 } else if (s === 'ชอบกด 喜按') {
+                    disease += "6.ปวดเเบบชอบกด 喜按 อาจเกิดจากภาวะกลุ่มอาการพร่อง 虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+
+                } else if (s === 'ไม่ชอบกด 拒按') {
+                    disease += "6.ปวดเเบบไม่ชอบกด 拒按 อาจเกิดจากภาวะกลุ่มอาการแกร่ง 实证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการแกร่ง 实证"] += 25;
+                
+
+                } else if (s === 'ตอนกลางคืนอาการจะปวดมาก天黑发作') {
+                    disease += "6.天黑发作 ตอนกลางคืนอาการจะปวดมาก อาจเกิดจากภาวะกลุ่มอาการอินพร่อง 阴虚证,กลุ่มอาการเลือดพร่อง 血虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                   }
+            });
+
+
+                // วิเคราะห์เสมหะ
+            phlegmType.forEach(s => {
+                if (s === 'whiteMucus') {
+                    disease += "7.痰白 เสมหะขาว อาจเกิดจากภาวะกลุ่มอาการที่เกิดจากเสมหะ 痰证,กลุ่มอาการความชื้น 湿证,กลุ่มอาการเย็น 寒证<br>";
+                    syndrome += "หยางพร่อง: อาจทำให้เกิดอาการเหนื่อยล้า หรือหงุดหงิด<br>";
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+
+                } else if (s === 'yellowMucus') {
+                    disease += "7.痰黄 เสมหะสีเหลือง อาจเกิดจากภาวะกลุ่มอาการที่เกิดจากเสมหะ 痰证,กลุ่มอาการร้อน 热证，กลุ่มอาการร้อนชื้น 湿热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+
+                } else if (s === 'morningMucus') {
+                    disease += "7.早晨较多 เเสมหะมากตอนเช้า อาจเกิดจากภาวะกลุ่มอาการเย็น 寒证，กลุ่มอาการม้าม 脾证，กลุ่มอาการที่เกิดจากเสมหะ 痰证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    
+
+                  } else if (s === 'nightMucus') {
+                    disease += "7.睡前较多 เสมหะมากตอนกลางคืน อาจเกิดจากภาวะกลุ่มอาการหยางพร่อง 阳虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+
+
+
+                 } else if (s === 'easyToExpel') {
+                    disease += "7.易咯出 เอาออกง่าย อาจเกิดจากภาวะกลุ่มอาการพร่อง 虚证 <br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+
+                } else if (s === 'hardToExpel') {
+                    disease += "7.难于咯出 เอาออกยาก อาจเกิดจากภาวะกลุ่มอาการแกร่ง 实证 <br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการแกร่ง 实证 "] += 25;
+
+                   } else if (s === 'stickyMucus') {
+                    disease += "7.质黏 เสมหะเหนียว อาจเกิดจากภาวะกลุ่มอาการที่เกิดจากเสมหะ 痰证,กลุ่มอาการร้อน 热证，กลุ่มอาการความชื้น 湿证 <br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+
+                   } else if (s === 'clearMucus') {
+                    disease += "7.质稀 เสมหะใส อาจเกิดจากภาวะกลุ่มอาการเย็น 寒证,กลุ่มอาการภายนอก 表证，กลุ่มอาการที่เกิดจากเสมหะ 痰证 <br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายนอก 表证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    }
+            });
+
+
+
+
+                // วิเคราะห์น้ำมูก
+            nasalMucusType.forEach(s => {
+                if (s === 'normal') {
+                    disease += "ปกติ<br>";
+                    syndrome += "ปกติ: ไม่พบอาการผิดปกติ<br>";
+                    syndromePercentages["ปกติ"] += 25;
+
+
+                } else if (s === 'clearMucus') {
+                    disease += "8.鼻流清涕 น้ำมูกไสไหล อาจเกิดจากภาวะกลุ่มอาการลม 风证,กลุ่มอาการภายนอกเย็น 表寒证 <br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายนอกเย็น 表寒证"] += 25;
+
+
+                  } else if (s === 'thickMucus') {
+                    disease += "8.浊涕 น้ำมูกเหนียวข้น  อาจเกิดจากภาวะกลุ่มอาการร้อนชื้น 湿热证，กลุ่มอาการที่เกิดจากเสมหะ 痰证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+
+                 } else if (s === 'smellyMucus') {
+                    disease += "8.气腥臭 น้ำมูกมีกลิ่นเหม็น  อาจเกิดจากภาวะกลุ่มอาการร้อนชื้น 湿热证，กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                 } else if (s === 'sneezingMucus') {
+                    disease += "8.伴喷嚏频作 มีอาการจามร่วม อาจเกิดจากภาวะกลุ่มอาการลม 风证，กลุ่มอาการภายนอกเย็น 表寒证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายนอกเย็น 表寒证"] += 25;
+
+                 } else if (s === 'largeAmountMucus') {
+                    disease += "8.量多 น้ำมูกปริมาณมาก อาจเกิดจากภาวะกลุ่มอาการภายในเย็น 里寒证，กลุ่มอาการเย็น 寒证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+
+                } else if (s === 'smallAmountMucus') {
+                    disease += "8.量少 น้ำมูกปริมาณน้อย  อาจเกิดจากภาวะกลุ่มอาการภายนอกร้อน 表热证,กลุ่มอาการลม 风证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายนอกร้อน 表热证"] += 25;
+
+                   } else if (s === 'morningMucus') {
+                    disease += "8.早晨发作 ตื่นมาตอนเช้าน้ำมูกเยอะ อาจเกิดจากภาวะกลุ่มอาการภายนอกเย็น 表寒证<br>";
+                    syndrome += "ตื่นมาตอน<br>";
+                    syndromePercentages["กลุ่มอาการภายนอกเย็น 表寒证"] += 25;
+
+                  } else if (s === 'nightMucus') {
+                    disease += "8.睡前发作 ก่อนนอนน้ำมูกเยอะ  อาจเกิดจากภาวะกลุ่มอาการภายในเย็น 里寒证,กลุ่มอาการหยางพร่อง 阳虚证<br>";
+                    syndrome += "ตื่นมาตอน<br>";
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+
+                } else if (s === 'dayMucus') {
+                    disease += "8.白天发作 ตอนกลางวันน้ำมูกเยอะ อาจเกิดจากภาวะกลุ่มอาการภายในเย็น 里寒证,กลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndrome += "ตื่นมาตอน<br>";
+                  syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+
+                } else if (s === 'nighttimeMucus') {
+                    disease += "8.天黑发作 ตอนกลางคืนน้ำมูกเยอะ อาจเกิดจากภาวะกลุ่มอาการภายในเย็น 里寒证,กลุ่มอาการหยางพร่อง 阳虚证<br>";
+                    syndrome += "ตื่นมาตอน<br>";
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                      }
+            });
+
+                // วิเคราะห์อาการหนาวร้อน
+            temperatureSymptom.forEach(s => {
+                if (s === 'อาการกลัวหนาว') {
+                    disease += "9.恶寒 อาการกลัวหนาว  อาจเกิดจากภาวะกลุ่มอาการภายนอกเย็น 表寒证,กลุ่มอาการลม 风证<br>";
+                    syndrome += "หยางพร่อง: อาจทำให้เกิดอาการเหนื่อยล้า หรือหงุดหงิด<br>";
+					syndromePercentages["กลุ่มอาการภายนอกเย็น 表寒证"] += 25;	
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;	
+
+                } else if (s === 'อาการกลัวร้อน') {
+                    disease += "9.恶热 อาการกลัวร้อน อาจเกิดจากภาวะกลุ่มอาการภายนอกร้อน 表热证,กลุ่มอาการลม 风证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+					syndromePercentages["กลุ่มอาการภายนอกร้อน 表热证"] += 25;
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;	
+
+                 } else if (s === 'อาการชอบหนาว') {
+                    disease += "9.喜寒 อาการชอบหนาว “ชอบเย็นเพราะมีร้อนสะสม”อาจเกิดจากภาวะกลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                 } else if (s === 'อาการชอบร้อน') {
+                    disease += "9.喜热 อาการชอบร้อน “ชอบอุ่นเพราะมีความเย็น/หยางพร่อง”อาจเกิดจากภาวะกลุ่มอาการหยางพร่อง 阳虚证，กลุ่มอาการเย็น 寒证，กลุ่มอาการภายในเย็น 里寒证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+
+                 } else if (s === 'กลัวหนาวมากตัวร้อนน้อย') {
+                    disease += "9.恶寒重发热轻 กลัวหนาวมากตัวร้อนน้อย อาจเกิดจากภาวะกลุ่มอาการภายนอก 表证，กลุ่มอาการเย็น 寒证，กลุ่มอาการลม 风证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายนอก 表证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;
+
+                } else if (s === 'กลัวหนาวน้อยตัวร้อนมาก') {
+                    disease += "6.恶寒轻发热重 กลัวหนาวน้อยตัวร้อนมาก อาจเกิดจากภาวะกลุ่มอาการภายนอก 表证,กลุ่มอาการร้อน 热证，กลุ่มอาการลม 风证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายนอก 表证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการลม 风证"] += 25;
+                      } else if (s === 'hanrewanglaiyoudingshi') {
+                    disease += "9.寒热往来有定时 กลัวหนาวกลัวร้อนสลับกันเเบบมีเวลาเกิดที่ชัดเจน อาจเกิดจากภาวะโรคมาลาเรีย 疟疾<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["โรคมาลาเรีย 疟疾"] += 25;
+
+                } else if (s === 'hanrewanglaiwudingshi') {
+                    disease += "9.寒热往来无定时 กลัวหนาวกลัวร้อนสลับกันเเบบไม่มีเวลาเกิดที่ชัดเจน อาจเกิดจากภาวะกลุ่มอาการปั่นเปี่ยวปั่นหลี่ 半表半里证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการปั่นเปี่ยวปั่นหลี่ 半表半里证"] += 25;
+                  
+
+                } else if (s === 'อาการแรกเริ่มร่วมกลัวหนาว') {
+                    disease += "9.新病恶寒 อาการแรกเริ่มร่วมกลัวหนาว อาจเกิดจากภาวะกลุ่มอาการภายนอก 表证,กลุ่มอาการเย็น 寒证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายนอก 表证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+
+                } else if (s === 'อาการโรคนานกลัวหนาว') {
+                    disease += "9.久病畏寒 อาการโรคนานกลัวหนาว อาจเกิดจากภาวะกลุ่มอาการภายในเย็น 里寒证,กลุ่มอาการพร่อง 虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                          }
+            });
+
+
+                // วิเคราะห์ประเภทไข้
+            feverType.forEach(s => {
+                if (s === 'ไข้สูง') {
+                    disease += "10.ไข้สูง ตัวร้อนมาก“ภายในร้อน, ไฟกำเริบ, แกร่งร้อน” อาจเกิดจากภาวะกลุ่มอาการภายในร้อน 里热证,กลุ่มอาการแกร่ง 实证<br>";
+                    syndrome += "“ภายในร้อน, ไฟกำเริบ, แกร่งร้อน”<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                    syndromePercentages["กลุ่มอาการแกร่ง 实证"] += 25;
+                } else if (s === 'ไข้ตอนบ่าย') {
+                    disease += "10.ไข้ตอนบ่าย “อินพร่อง, ไฟกำเริบตอนบ่าย” อาจเกิดจากภาวะกลุ่มอาการภายในร้อน 里热证,กลุ่มอาการอินพร่อง 阴虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                } else if (s === 'ไข้ต่ำๆ') {
+                    disease += "10.ไข้ต่ำๆ “ไข้ต่ำเรื้อรังจากอินพร่องหรือชี่พร่อง”อาจเกิดจากภาวะกลุ่มอาการภายในร้อน 里热证,กลุ่มอาการอินพร่อง 阴虚证,กลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                             }
+            });
+
+
+              // วิเคราะห์รสชาติที่ปาก
+            kouwei.forEach(s => {
+                if (s === 'normal') {
+                    disease += "10.ปกติ<br>";
+                    syndrome += "“ปกติ”<br>";
+                    syndromePercentages["ปกติ"] += 25;
+                    syndromePercentages["ปกติ"] += 25;
+                } else if (s === 'ปากจืด ปากกร่อย口淡') {
+                    disease += "10.ปากจืด ปากกร่อย口淡 อาจเกิดจากภาวะกลุ่มอาการม้าม 脾证,กลุ่มอาการกระเพาะ 胃证,กลุ่มอาการพร่อง 虚证,กลุ่มอาการเย็น 寒证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    syndromePercentages["กลุ่มอาการกระเพาะ 胃证"] += 25;
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+
+                } else if (s === 'ปากรสชาติหวาน 口甜') {
+                    disease += "10.ปากรสชาติหวาน 口甜 อาจเกิดจากภาวะกลุ่มอาการม้าม 脾证,กลุ่มอาการร้อนชื้น 湿热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+
+                } else if (s === 'ปากรสชาติเปรี้ยว 口酸') {
+                    disease += "10.ปากรสชาติเปรี้ยว 口酸 อาจเกิดจากภาวะกลุ่มอาการอาหารคั้งค้างที่กระเพาะอาหาร 食滞于胃,กลุ่มอาการตับ 肝证,กลุ่มอาการกระเพาะ 胃证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการอาหารคั้งค้างที่กระเพาะอาหาร 食滞于胃"] += 25;
+                    syndromePercentages["กลุ่มอาการตับ 肝证"] += 25;
+                    syndromePercentages["กลุ่มอาการกระเพาะ 胃证"] += 25;
+
+                    } else if (s === 'ปากรสชาติฝาดๆ 口涩') {
+                    disease += "10.ปากรสชาติฝาดๆ 口涩 อาจเกิดจากภาวะกลุ่มอาการปอด กระเพาะมีความร้อน 肺胃伏热<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการปอด กระเพาะมีความร้อน 肺胃伏热"] += 25;
+
+                     } else if (s === 'ปากเหนียวๆ 口粘腻') {
+                    disease += "10.ปากเหนียวๆ 口粘腻 อาจเกิดจากภาวะกลุ่มอาการความชื้น 湿证,กลุ่มอาการที่เกิดจากเสมหะ 痰证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+
+
+                } else if (s === 'ปากขม 口苦') {
+                    disease += "10.ปากขม 口苦 อาจเกิดจากภาวะกลุ่มอาการร้อน 热证,หัวใจ 心,ถุงน้ำดี 胆,กลุ่มอาการตับ 肝证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการตับ 肝证"] += 25;
+                    syndromePercentages["ถุงน้ำดี 胆"] += 25;
+                    syndromePercentages["หัวใจ 心"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                             }
+            });
+
+
+
+                    // วิเคราะห์ประเภทอารมณ์
+            moodType.forEach(s => {
+                if (s === 'normal') {
+                    disease += "10.ปกติอารมณ์จิตใจปกติ “สมดุล ชี่–เลือด–หยิน–หยาง”<br>";
+                    syndrome += "“สมดุล ชี่–เลือด–หยิน–หยาง”<br>";
+                    syndromePercentages["ปกติ"] += 25;
+
+                } else if (s === 'อารมณ์หงุดหงิด心烦') {
+                    disease += "10.心烦 อารมณ์หงุดหงิด “ชี่ติดขัด 气滞, ไฟตับลุก 肝火亢盛” อาจเกิดจากภาวะกลุ่มอาการชี่ติดขัด 气滞,กลุ่มอาการร้อน 热证，หัวใจ 心，กลุ่มอาการแกร่ง 实证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+                     syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                     syndromePercentages["หัวใจ 心"] += 25;
+                     syndromePercentages["กลุ่มอาการแกร่ง 实证"] += 25;
+                     
+
+                } else if (s === 'โมโหง่าย易怒') {
+                    disease += "10.易怒 โมโหง่าย“ไฟตับลุก 肝火亢盛, หยางตับแกร่ง 肝阳上亢” อาจเกิดจากภาวะกลุ่มกลุ่มอาการร้อน 热证,กลุ่มอาการหยางแกร่ง 阳实证,กลุ่มอาการตับ 肝证，กลุ่มอาการแกร่ง 实证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                     syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                     syndromePercentages["กลุ่มอาการหยางแกร่ง 阳实证"] += 25;
+                     syndromePercentages["กลุ่มอาการตับ 肝证"] += 25;
+                     syndromePercentages["กลุ่มอาการแกร่ง 实证"] += 25;
+
+                } else if (s === 'จิตใจกระวนกระวาย躁扰不宁') {
+                    disease += "10.躁扰不宁 จิตใจกระวนกระวาย “ไฟหัวใจลุก 心火亢盛, เลือดหัวใจพร่อง 心血不足” อาจเกิดจากภาวะกลุ่มอาการภายในร้อน 里热证,หัวใจ 心，กลุ่มอาการตับ 肝证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+                     syndromePercentages["หัวใจ 心"] += 25;
+                     syndromePercentages["กลุ่มอาการตับ 肝证"] += 25;
+             }
+            });
+
+
+            // วิเคราะห์ประเภทอาหารและความอยากอาหาร
+appetiteType.forEach(s => {
+    if (s === 'normalAppetite') {
+        disease += "10.ปกติ正常 ปกติการกินอาหาร ไม่มีอาการผิดปกติ<br>";
+        syndrome += "สมดุล ชี่–เลือด–หยิน–หยาง<br>";
+        syndromePercentages["ปกติ"] += 25;
+
+    } else if (s === 'เบื่ออาหาร纳呆') {
+        disease += "10.纳呆 เบื่ออาหาร รู้สึกอาหารไม่อยากทาน อาจเกิดจากกลุ่มอาการชี่ติดขัด 气滞, กลุ่มอาการม้าม 脾证<br>";
+        syndrome += "ภาวะม้ามหยางอ่อน 脾阳不足, ชี่ติดขัด 气滞<br>";
+        syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+        syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+
+    } else if (s === 'หิวบ่อย多饥') {
+        disease += "10.多饥 หิวบ่อย อาจเกิดจากกลุ่มอาการม้าม 脾证, ชี่และเลือดไม่สมดุล 气血不足,กลุ่มอาการภายในร้อน 里热证<br>";
+        syndrome += "ภาวะม้ามกระเพาะอ่อน弱 脾胃虚弱, ชี่–เลือดไม่สมดุล 气血不足<br>";
+        syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+        syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+        syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+        syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+    } else if (s === 'รู้สึกอาหารไม่ย่อย水谷不化') {
+        disease += "10.水谷不化 รู้สึกอาหารไม่ย่อย อาจเกิดจากกลุ่มอาการม้าม 脾证, กลุ่มอาการความชื้น 湿证<br>";
+        syndrome += "ม้ามกระเพาะอ่อน弱 脾胃虚弱, ความชื้นสะสม 湿滞<br>";
+        syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+        syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+
+
+    } else if (s === 'ชอบทานอาหารรสเย็น喜冷饮') {
+        disease += "10.喜冷饮 ชอบทานอาหารรสเย็น อาจเกิดจากกลุ่มอาการภายในร้อน 里热证<br>";
+        syndrome += "กลุ่มอาการร้อน 内热, ไฟตับลุก 肝火亢盛<br>";
+        syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+    } else if (s === 'ชอบทานอาหารรสร้อน喜热饮') {
+        disease += "10.喜热饮 ชอบทานอาหารรสร้อน อาจเกิดจากกลุ่มอาการภายในเย็น 里寒证<br>";
+        syndrome += "ภาวะเย็นในร่างกาย 寒证, ม้ามหยางอ่อน 脾阳不足<br>";
+        syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+
+    } else if (s === 'smallAmountFood') {
+        disease += "10.食少 ทานอาหารได้น้อย อาจเกิดจากกลุ่มอาการม้าม 脾证, กลุ่มอาการชี่พร่อง 气虚证<br>";
+        syndrome += "ม้ามอ่อน 脾虚, ชี่หย่อน 气虚<br>";
+        syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+        syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+    }
+});
+
+
+
+
+                // วิเคราะห์ประเภทการนอน
+            sleepType.forEach(s => {
+                if (s === 'ปกติ正常') {
+                    disease += "11.ปกติอารมณ์จิตใจปกติ<br>";
+                    syndrome += "หยางพร่อง: อาจทำให้เกิดอาการเหนื่อยล้า หรือหงุดหงิด<br>";
+                    syndromePercentages["ปกติ"] += 25;
+
+                } else if (s === 'ตื่นง่าย ตื่นบ่อย早起') {
+                    disease += "11.早起 ตื่นง่าย ตื่นบ่อย “ชี่หัวใจพร่อง 心气虚, ชี่ม้ามพร่อง 脾气虚” อาจเกิดจากภาวะกลุ่มอาการหัวใจ 心证,กลุ่มอาการม้าม 脾证,กลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["หัวใจ 心"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+
+
+                   } else if (s === 'ตื่นนอนกลางดึก深夜起床') {
+                    disease += "11.深夜起床 ตื่นนอนกลางดึก อาจเกิดจากภาวะกลุ่มอาการกลุ่มอาการ 胆郁痰扰<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการ 胆郁痰扰"] += 25;
+
+                    
+                } else if (s === 'นอนหลับไม่พอ不够') {
+                    disease += "11.不够 นอนหลับไม่พอ “ชี่–เลือดพร่อง ทำให้นอนหลับไม่เพียงพอ” อาจเกิดจากภาวะกลุ่มอาการเลือดพร่อง 血虚证,ลุ่มอาการอินพร่อง 阴虚证,กลุ่มอาการหัวใจ 心证,กลุ่มอาการม้าม 脾证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                     syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["หัวใจ 心"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+
+                } else if (s === 'หลังจากตื่นอาการไม่สดชื่น起后不爽') {
+                    disease += "11.起后不爽 หลังจากตื่นอาการไม่สดชื่น “เลือด–ชี่หัวใจพร่อง ทำให้ตื่นไม่สดชื่น” อาจเกิดจากภาวะกลุ่มอาการเลือดพร่อง 血虚证,กลุ่มอาการหัวใจ 心证,กลุ่มอาการม้าม 脾证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                     syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                    syndromePercentages["หัวใจ 心"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+
+                 } else if (s === 'ง่วงบ่อย ง่วงเยอะ多困') {
+                    disease += "11.多困 ง่วงบ่อย ง่วงเยอะ “ชี่ม้ามพร่อง ทำให้ง่วงง่าย” อาจเกิดจากภาวะกลุ่มอาการเลือดพร่อง 血虚证,กลุ่มอาการม้ามพร่อง 脾虚证,กลุ่มอาการความชื้น 湿证，กลุ่มอาการที่เกิดจากเสมหะ 痰证,กลุ่มอาการหยางพร่อง 阳虚证,กลุ่มอาการชี่พร่อง 气虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                     syndromePercentages["กลุ่มอาการเลือดพร่อง 血虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการที่เกิดจากเสมหะ 痰证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                    
+
+
+                 }
+            });
+
+
+
+
+
+
+              
+                // วิเคราะห์การปัสสาวะ
+            urinationType.forEach(s => {
+                if (s === 'normalUrine') {
+                    disease += "12.ปกติ无<br>";
+                    syndrome += "หยางพร่อง: อาจทำให้เกิดอาการเหนื่อยล้า หรือหงุดหงิด<br>";
+                    syndromePercentages["ปกติ"] += 25;
+
+                } else if (s === 'ปัสสาวะไส清') {
+                    disease += "12.清 ปัสสาวะไส ปัสสาวะใสเหมือนน้ำ มักปริมาณมาก บางครั้งถี่ โดยเฉพาะกลางคืน อาจบ่งถึงพลังงานร่างกายไม่เพียงพอ หยางไม่อุ่น อาจเกิดจากภาวะกลุ่มอาการพร่อง 虚证,กลุ่มอาการเย็น 寒证  ,กลุ่มอาการหยางพร่อง 阳虚证,ไต 肾<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการไตหยางพร่อง 肾阳虚证"] += 25;
+                   
+
+
+                 } else if (s === 'ปัสสาวะยาว长') {
+                    disease += "12.长 ปัสสาวะยาว ปัสสาวะออกปริมาณมาก นาน สีใส รู้สึกโล่งสบายหลังปัสสาวะ  อาจบ่งถึงพลังงานร่างกายไม่เพียงพอ หยางไม่อุ่น อาจเกิดจากภาวะกลุ่มอาการพร่อง 虚证,กลุ่มอาการเย็น 寒证  ,กลุ่มอาการหยางพร่อง 阳虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                   syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการไตหยางพร่อง 肾阳虚证"] += 25;
+
+                } else if (s === 'ปัสสาวะสั้น短') {
+                    disease += "12.短 ปริมาณปัสสาวะน้อย แต่ถี่ รู้สึกไม่สุด ความร้อนสะสมในร่างกาย (ร้อนในกระเพาะปัสสาวะ) อาจเกิดจากภาวะกกลุ่มอาการร้อนชื้น 湿热证,กลุ่มอาการอินพร่อง 阴虚证,กลุ่มอาการร้อน 热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+
+
+                } else if (s === 'ปัสสาวะร้อนๆ热') {
+                    disease += "12.热 ปัสสาวะร้อนๆ เวลาปัสสาวะรู้สึกแสบ ร้อน ขัด บางครั้งปริมาณน้อยและมีสีเหลืองเข้ม มักเจอในกรณีกลุ่มอาการร้อน 热证,กลุ่มอาการร้อนชื้น 湿热证,กลุ่มอาการอินพร่อง 阴虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+
+
+                  } else if (s === 'ปัสสาวะสีเหลือง黄色') {
+                    disease += "12.黄色 ปัสสาวะสีเหลือง ปัสสาวะมีสีเหลืองเข้มกว่าปกติ บางครั้งแสบ ร้อน หรือขัด  แสดงถึงความร้อนหรือความชื้นร้อน อาจเกิดจากภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการร้อนชื้น 湿热证,กลุ่มอาการอินพร่อง 阴虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    
+
+
+                  } else if (s === 'ปัสสาวะมีอาการปวดร่วมด้วย疼痛') {
+                    disease += "12.疼痛 ปัสสาวะแสบ เจ็บ ขัด ร่วมด้วยความรู้สึกเจ็บปวด อาจเกิดจากภาวะกลุ่มอาการภายใน 里证,กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายใน 里证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+
+
+                 } else if (s === 'ปัสสาวะปวดแบบเข็มทิ่ม刺痛') {
+                    disease += "12.刺痛 ปัสสาวะเจ็บแสบเสียดคล้ายเข็มทิ่ม มักปวดรุนแรงเวลาปัสสาวะ อาจเกิดจากภาวะกลุ่มอาการภายใน 里证,กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายใน 里证"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+
+                } else if (s === 'ปัสสาวะปวดแบบรำคาญ隐痛') {
+                    disease += "12.隐痛 ปวดแสบหรือรำคาญเวลาปัสสาวะ รู้สึกไม่สบาย แต่ไม่ปวดรุนแรง อาจเกิดจากภาวะกลุ่มอาการภายใน 里证,กลุ่มอาการพร่อง 虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการภายใน 里证"] += 25;
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                    syndromePercentages["ไต 肾"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    
+
+                 } else if (s === 'ปริมาณปัสสาวะเยอะ尿量增多') {
+                    disease += "12.尿量增多 ปริมาณปัสสาวะเยอะ อาจเกิดจากภาวะกลุ่มอาการเย็น 寒证,กลุ่มอาการพร่อง 虚证,กลุ่มอาการหยางพร่อง 阳虚证, ไต 肾,กลุ่มอาการภายในเย็น 里寒证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการพร่อง 虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+                    syndromePercentages["ไต 肾"] += 25;
+
+
+                   } else if (s === 'ปริมาณปัสสาวะน้อย尿量减少') {
+                    disease += "12.尿量减少 ปริมาณปัสสาวะน้อย อาจเกิดจากภาวะกลุ่มอาการร้อน 热证,กลุ่มอาการร้อนชื้น 湿热证,กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+
+                } else if (s === 'ปัสสาวะไหลโดยไม่รู้ตัว遗尿') {
+                    disease += "12.遗尿 ปัสสาวะไหลโดยไม่รู้ตัว อาจเกิดจากภาวะกลุ่มอาการไตชี่พร่อง 肾气虚证,กลุ่มอาการม้ามพร่อง 脾虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการไตชี่พร่อง 肾气虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+
+
+
+                 } else if (s === 'กลั้นปัสสาวะไม่ได้小便失禁') {
+                    disease += "12.小便失禁 กลั้นปัสสาวะไม่ได้ อาจเกิดจากภาวะกลุ่มอาการไตชี่พร่อง 肾气虚证,กลุ่มอาการม้ามพร่อง 脾虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการไตชี่พร่อง 肾气虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+
+                      }
+            });
+
+                  // วิเคราะห์ลักษณะของอุจจาระ
+            stoolType.forEach(s => {
+                if (s === 'normalStool') {
+                    disease += "13.ปกติ<br>";
+                    syndrome += "ปกติ<br>";
+                    syndromePercentages["ปกติ"] += 25;
+
+                } else if (s === 'อุจจาระแบบเย็น冷秘') {
+                    disease += "13.冷秘 อุจจาระแบบเย็น อุจจาระมักแข็ง ถ่ายยาก อาจเกิดจากภาวะกลุ่มอาการเย็น 寒证,กลุ่มอาการหยางพร่อง 阳虚证,กลุ่มอาการม้ามพร่อง 脾虚证,กลุ่มอาการภายในเย็น 里寒证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+
+                 } else if (s === 'ใช้เวลาในการถ่ายนาน排便时间挺长') {
+                    disease += "13.排便时间挺长 ต้องใช้เวลานาน กว่าจะถ่ายหมด อุจจาระอาจแข็งหรือเหนียว รู้สึกไม่โล่ง เกิดจากกลุ่มอาการชี่พร่อง 气虚证 พลังชี่ไม่เพียงพอในการผลักดัน<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+                    
+
+
+                } else if (s === 'ความถี่ในการถ่ายลดลง便次减少') {
+                    disease += "13.便次减少 ถ่ายน้อยกว่าปกติ เช่น 1 วัน/2-3 วัน รู้สึกแน่นหรืออึดอัด มักมีอาการร้อนแห้งร่วม เกิดจากกลุ่มอาการอินพร่อง 阴虚证, กลุ่มอาการร้อน 热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+
+                } else if (s === 'ถ่ายอุจจาระลำบาก排便困难') {
+                    disease += "13.排便困难 ถ่ายอุจจาระลำบาก มักมีอาการอ่อนแรงร่วม เกิดจากกลุ่มอาการชี่พร่อง 气虚证 <br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการชี่พร่อง 气虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+
+                } else if (s === 'อุจจาระแห้ง แข็ง便质干燥') {
+                    disease += "13.便质干燥 อุจจาระแห้ง แข็ง  ความชื้นแห้งภายใน, ของเหลวพร่อง อาจเกิดจากกลุ่มอาการอินพร่อง 阴虚证,กลุ่มอาการร้อน 热证,กลุ่มอาการภายในร้อน 里热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการอินพร่อง 阴虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อน 热证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในร้อน 里热证"] += 25;
+
+                } else if (s === 'ถ่ายอุจจาระบ่อยขึ้น大便次数增多') {
+                    disease += "13.大便次数增多 ถ่ายอุจจาระบ่อยขึ้น  อาจเกิดจาก กลุ่มอาการร้อนชื้น 湿热证,กลุ่มอาการม้ามพร่อง 脾虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+
+                 } else if (s === 'ลักษณะอุจจาระเหลว便质稀薄') {
+                    disease += "13.便质稀薄 ลักษณะอุจจาระเหลว คล้ายท้องเสีย อาจเกิดจากกลุ่มอาการเย็น 寒证,กลุ่มอาการภายในเย็น 里寒证 ,กลุ่มอาการม้ามพร่อง 脾虚证,กลุ่มอาการตับ 肝证,กลุ่มอาการหยางพร่อง 阳虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการตับ 肝证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการภายในเย็น 里寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+                    
+
+                } else if (s === 'ท้องเสีย อุจจาระเป็นน้ำ泄泻如水样') {
+                    disease += "13.泄泻如水样 ท้องเสีย อุจจาระเป็นน้ำ เกิดจาก กลุ่มอาการเย็น 寒证,กลุ่มอาการความชื้น 湿证,พลังย่อยอาหารอ่อนแอ,กลุ่มอาการม้ามพร่อง 脾虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+                    syndromePercentages["กลุ่มอาการไตหยางพร่อง 肾阳虚证"] += 25;
+
+                  } else if (s === 'อุจจาระเหลว便质稀薄如鸭便') {
+                    disease += "13.便质稀薄如鸭便 อุจจาระเหลว อาจเกิดจากภาวะกลุ่มอาการเย็น 寒证,กลุ่มอาการความชื้น 湿证,มักเกี่ยวกับม้ามและตับ,กลุ่มอาการหยางพร่อง 阳虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    syndromePercentages["กลุ่มอาการตับ 肝证"] += 25;
+                    syndromePercentages["กลุ่มอาการหยางพร่อง 阳虚证"] += 25;
+
+                     } else if (s === 'อุจจาระเมื่ออารมณ์มากระทบ泄泻与情志有关') {
+                    disease += "13.泄泻与情志有关 อุจจาระเมื่ออารมณ์มากระทบ สัมพันธ์กับอารมณ์/ความเครียด อาจเกิดจากภาวะกลุ่มอาการชี่ติดขัด 气滞证,กลุ่มอาการตับ 肝证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                   syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+                    syndromePercentages["กลุ่มอาการตับ 肝证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+
+                 } else if (s === 'อุจจาระแบบอาหารยังไม่ย่อย完谷不化') {
+                    disease += "13. 完谷不化 อุจจาระแบบอาหารยังไม่ย่อย อาจเกิดจากภาวะกลุ่มอาการเย็น 寒证,กลุ่มอาการความชื้น 湿证,กลุ่มอาการม้ามพร่อง 脾虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้ามพร่อง 脾虚证"] += 25;
+
+
+                } else if (s === 'อุจจาระเหลไม่เป็นก้อน溏结不调') {
+                    disease += "13. 溏结不调 อุจจาระเหลไม่เป็นก้อน ระบบย่อยและม้ามอ่อนแอ อาจเกิดจากภาวะกลุ่มอาการเย็น 寒证,กลุ่มอาการความชื้น 湿证,กลุ่มอาการม้าม 脾证,กลุ่มอาการไตหยางพร่อง 肾阳虚证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการเย็น 寒证"] += 25;
+                    syndromePercentages["กลุ่มอาการความชื้น 湿证"] += 25;
+                    syndromePercentages["กลุ่มอาการม้าม 脾证"] += 25;
+                    syndromePercentages["กลุ่มอาการไตหยางพร่อง 肾阳虚证"] += 25;
+
+
+                } else if (s === 'อุจจาระแล้วยังรู้สึกไม่ค่อยดี排便不爽') {
+                    disease += "13.排便不爽 อุจจาระแล้วยังรู้สึกไม่ค่อยดี  อาจเกิดจากภาวะกลุ่มอาการชี่ติดขัด 气滞证,กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证,กลุ่มอาการร้อนชื้น 湿热证<br>";
+                    syndrome += "ขาดเลือดหรือภาวะภายในที่ไม่ดี: อาจทำให้เกิดอาการปวดหัวหรือปวดข้อต่อ<br>";
+                    syndromePercentages["กลุ่มอาการชี่ติดขัด 气滞"] += 25;
+                    syndromePercentages["กลุ่มอาการเลือดคั่ง 血瘀证/瘀血证"] += 25;
+                    syndromePercentages["กลุ่มอาการร้อนชื้น 湿热证"] += 25;
+     
+                 }
+            });
+
+
+            // คำนวณผลและแสดง
+            // เรียงลำดับเปอร์เซ็นต์จากมากไปน้อย
+            let sortedSyndromePercentages = Object.entries(syndromePercentages)
+                .sort((a, b) => b[1] - a[1]); // เรียงจากมากไปหาน้อย
+                
+                // Filter out syndromes with 0% and only keep the ones with > 0% 
+            sortedSyndromePercentages = sortedSyndromePercentages.filter(([_, percentage]) => percentage > 0);
+
+            // แสดงสามอันดับแรก
+            let topThree = sortedSyndromePercentages.slice(0, 3);
+            let topThreeHtml = topThree.map(([syndrome, percentage], index) => {
+                return `<span class="highlight">อันดับที่ ${index + 1}: ${syndrome} - ${percentage}%</span><br>`;
+            }).join("");
+
+            // แสดงผล
+            let syndromeResults = sortedSyndromePercentages
+                .map(([key, value]) => `${key}: ${value}%`)
+                .join("<br>");
+
+            document.getElementById('result').innerHTML = `<h3>ผลการวิเคราะห์:</h3><span>
+                <p><strong>เหตุผลการวิเคราะห์:</strong> ${disease}</p>
+                <p><strong>เเสดงผล 3 อันดับเเรก:</strong><br>${topThreeHtml}</p>
+                <p><strong>รายละเอียดเปอร์เซ็นต์:</strong><br>${syndromeResults}</p>`;
+                
+                 const labels = sortedSyndromePercentages.map(([syndrome]) => syndrome);
+            const data = sortedSyndromePercentages.map(([_, percentage]) => percentage);
+
+const ctx = document.getElementById('healthBarChart').getContext('2d');
+
+if (healthChart) {
+    healthChart.destroy();
+}
+
+// สร้าง gradient color ตามช่วงค่า
+const gradientColors = data.map(value => {
+    let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    if (value > 100) {
+        gradient.addColorStop(0, 'rgba(255, 0, 0, 0.9)');  // สีแดง (ค่าเกิน 100%)
+        gradient.addColorStop(1, 'rgba(255, 99, 132, 0.5)');
+    } else if (value > 50) {
+        gradient.addColorStop(0, 'rgba(75, 192, 192, 0.9)');  // สีฟ้าเขียว (ค่า 51-100%)
+        gradient.addColorStop(1, 'rgba(153, 255, 204, 0.5)');
+    } else {
+        gradient.addColorStop(0, 'rgba(0, 200, 0, 0.9)');  // สีเขียว (ค่า ≤ 50%)
+        gradient.addColorStop(1, 'rgba(144, 238, 144, 0.5)');
+    }
+    return gradient;
+});
+
+healthChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'เปอร์เซ็นต์ของกลุ่มอาการ',
+            data: data,
+            backgroundColor: gradientColors,
+            borderColor: data.map(value => 
+                value > 100 ? 'rgba(255, 0, 0, 1)' : 
+                value > 50 ? 'rgba(75, 192, 192, 1)' : 
+                'rgba(0, 200, 0, 1)'
+            ),
+            borderWidth: 2,
+            borderRadius: 8,
+            hoverBackgroundColor: 'rgba(255, 206, 86, 0.8)',
+            hoverBorderColor: 'rgba(255, 206, 86, 1)'
+        }]
+        
+    },
+    options: {
+        responsive: true,
+        indexAxis: 'y',
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(tooltipItem) {
+                        return tooltipItem.label + ': ' + tooltipItem.raw + '%';
+                    }
+                }
+            }
+        },
+        scales: {
+            x: {
+                beginAtZero: true,
+                max: Math.max(100, Math.max(...data)),
+                grid: {
+                    color: 'rgba(200, 200, 200, 0.3)'
+                }
+            },
+            y: {
+                grid: {
+                    display: false
+                }
+            }
+        }
+    }
+});
+
+        }
+
+             function resetForm() {
+            document.getElementById('pulseCharacteristics').selectedIndex = -1;
+            document.getElementById('tongueColor').selectedIndex = -1;
+            document.getElementById('tongueFeature').selectedIndex = -1;
+             document.getElementById('tongueCoating').selectedIndex = -1;
+             document.getElementById('sweatType').selectedIndex = -1;
+             document.getElementById('headacheType').selectedIndex = -1;
+             document.getElementById('mucusType').selectedIndex = -1;
+             document.getElementById('mucusType2').selectedIndex = -1;
+             document.getElementById('symptomType').selectedIndex = -1;
+             document.getElementById('feverType').selectedIndex = -1;
+             document.getElementById('moodType').selectedIndex = -1;
+             document.getElementById('sleepType').selectedIndex = -1;
+             document.getElementById('urinationType').selectedIndex = -1;
+             document.getElementById('stoolType').selectedIndex = -1;
+
+            document.getElementById('result').innerHTML = '';
+            if (healthChart) {
+                healthChart.destroy();
+                healthChart = null;
+            }
+        }       
+                        
+    </script><br><br><br><br>
+    
+        </div>
+
+        <!-- คอลัมน์ที่ 2 -->
+        <div class="flex-column">
+            <label for="ana">🏥เลือกกลุ่มอาการ/โรค🧑‍⚕️:</label>
+    <select id="ana">
+        <option value="">-- 1.ไข้หวัด (感冒 Common disease)🤧--</option>
+        <option value="coldWind">1.风寒束表证 ลมเย็นภายนอกมากระทบ </option>
+        <option value="hotWind">2.风热犯表证 ลมร้อนภายนอกมากระทบ </option>
+        <option value="dampHeat">3.暑湿伤表证 ความชื้นร้อนภายนอกมากระทบ</option>
+        <option value="qiDeficiency">4.气虚感冒 ลมปราณพร่อง </option>
+        <option value="yinDeficiency">5.阴虚感冒 อินพร่อง </option>
+    </select>
+
+    <select id="cough">
+        <option value="">-- 2.ไอ (咳嗽 Cough) 🤧💨 --</option>
+        <option value="coldCough">1.风寒袭肺证 ลมเย็นมากระทบที่ปอด </option>
+        <option value="hotCough">2.风热犯肺证 ลมร้อนมากระทบที่ปอด </option>
+        <option value="dryCough">3.风燥伤肺证 ลมแห้งภายนอกมากระทบที่ปอด</option>
+        <option value="dampCough">4.痰湿蕴肺证 เสมหะและความชื้นมากระทบที่ปอด </option>
+        <option value="phlegmHeat">5.痰热郁肺证 เสมหะร้อนอุดกลั้นที่ปอด </option>
+        <option value="liverFire">6.肝火犯肺证 ไฟตับมากกระทบปอด </option>
+        <option value="lungYinDeficiency">7.肺阴亏耗证 สารอินปอดพร่อง </option>
+    </select>
+
+    <select id="stroke">
+        <option value="">-- 3. โรคหลอดเลือดสมอง (中风 Stroke)🧑‍🦽--</option>
+        <option value="windPhlegm">1.风痰入络(中经络) ลมเเละเสมหะเข้าอุดกลั้นเส้นลมปราณ </option>
+        <option value="liverYangRising">2.风阳上扰(中经络) ลมหยางลอยขึ้นด้านบน </option>
+        <option value="yinxufengdong">3.阴虚风动(中经络) อินพร่องลมภายในต้ง </option>
+        
+
+        <option value="phlegmHeat">4.痰热腑实 (中脏腑闭证) เสมหะร้อนอุดกลั้น </option>
+        <option value="severePhlegmHeat">5.痰热瘀闭 (中脏腑闭证)เสมหะร้อนอุดกลั้นมาก </option>
+        <option value="dampPhlegmObstruction">6.痰湿蒙蔽 (中脏腑闭证) เสมหะเเละความชื้นอุดกลั้น </option>
+        <option value="qiCollapse">7.元气败脱，神明散乱 (脱证) พลังชี่หลุดลอย เเตกกระจาย</option>
+        <option value="windPhlegmStasisRecovery">8.风痰瘀阻 (后遗症期) ลมปราณเสมหะอุดกลั้น ระยะฟื้นฟู </option>
+        <option value="qiBloodDeficiencyRecovery">9.气虚血瘀 (后遗症期) เลือดเเละลมปราณพร่อง ระยะฟื้นฟู </option>
+        <option value="ganshenkuixu">10.肝肾亏虚 (后遗症期) พลังตับเเละไตพร่อง </option>
+    </select>
+    <select id="headache">
+        <option value="">-- 4.ปวดศีรษะ (头痛 Headache) 🤕--</option>
+        <option value="zhongyizhenduan">中医诊断 </option>
+        <option value="coldWind">1.风寒证 (外感头痛) ลมเย็นมากระทบ  </option>
+        <option value="hotWind">2.风热证 (外感头痛) ลมร้อนมากระทบ </option>
+        <option value="dampWind">3.风湿证 (外感头痛) ลมเเละความชื้นมากระทบ </option>
+        <option value="liverYang">4.肝阳证 (内伤头痛) กลุ่มอาการหยางตับ </option>
+        <option value="kidneyDeficiency">5.肾虚证 (内伤头痛) ไตพร่อง </option>
+        <option value="qiBloodDeficiency">6.气血虚证 (内伤头痛) เลือดเเละลมปราณพร่อง </option>
+        <option value="phlegmBlockage">7.痰浊证 (内伤头痛) เสมหะเเละของเสีย </option>
+        <option value="bloodStasis">8.瘀血证 (内伤头痛) เลือดคั่ง </option>
+        <option value="xiyizhenduan">西医诊断 </option>
+        <option value="tensionHeadache">1.紧张性头痛</option>
+        <option value="migraine">2.偏头痛（migraine）</option>
+    </select>
+    
+    <select id="dizziness">
+    <option value="">-- 5.เวียนศีรษะ (眩晕 Dizziness)🤢  --</option>
+    <option value="liverYangRisingType">1.肝阳上亢证 ลมปราณตับ-หยางลอยขึ้นด้านบน </option>
+    <option value="qiBloodDeficiencyType">2.气血亏虚证 เลือดและลมปราณพร่อง </option>
+    <option value="kidneyJingDeficiencyType">3.肾精不足证 จิงไตไม่เพียงพอ </option>
+    <option value="phlegmDampObstructionType">4.痰湿中阻证 เสมหะและความชื้นอุดกลั้นจงเจียว </option>
+    <option value="bloodStasisObstructionType">5.瘀血阻窍证 เลือดคั่งอุดกลั้นทวาร </option>
+</select>
+
+ <select id="insomniaType">
+    <option value="">-- 6. นอนไม่หลับ 不寐 (Insomnia) 😴❌ --</option>
+    <option value="liverFire">1.肝郁化火 ลมปราณตับอุดกลั้นเป็นไฟ </option>
+    <option value="spleenHeartDeficiency">2.心脾亏虚 ม้ามและหัวใจพร่อง </option>
+    <option value="heartKidneyDisharmony">3.心肾不交 หัวใจและไตทำงานไม่สมานกัน </option>
+    <option value="heartGallbladderDeficiency">4.心胆气虚 ลมปราณหัวใจและถุงน้ำดีพร่อง </option>
+    <option value="spleenStomachDisharmony">5.脾胃不和 ม้ามและกระเพาะพร่อง </option>
+    <option value="yinDeficiencyFire">6.阴虚火旺 หยินพร่องเกิดไฟลอยขึ้นด้านบน </option>
+    <option value="phlegmHeatDisturbance">7.痰热内扰 เกิดเสมหะร้อนภายใน </option>
+</select>
+
+ <select id="stressDisorder">
+    <option value="">-- 7. โรคเครียด (郁证 stressDisorder)😰 --</option>
+    <option value="liverQiStagnation">1.肝气郁结 ลมปราณตับอุดกลั้น </option>
+    <option value="QiTransformingToFire"> 2.气郁化火 ลมปราณอุดกลั้นเปลี่ยนเป็นไฟ</option>
+    <option value="bloodStasis">3.血行郁滞 การไหลเวียนเลือดติดขัด</option>
+    <option value="phlegmQiObstruction">4.痰气郁结 เสมหะและลมปราณติดขัด</option>
+    <option value="heartSpleenDeficiency">5.心神失养 หัวใจและเสินขาดการบำรุง </option>
+    <option value="spleenHeartYinDeficiency"> 6.心脾两虚 ม้ามและหัวใจพร่อง</option>
+    <option value="heartKidneyYinDeficiency"> 7.心肾阴虚 หัวใจ-ไตหยินพร่อง</option>
+    <option value="liverYinDeficiency"> 8.肝阴亏虚 ตับหยินพร่อง</option>
+</select>
+    
+    <select id="arthritis">
+        <option value="">-- 8.โรคปวด (痹症 Arthritis)🤕💢--</option>
+        <option value="movingPain">1.行痹 (风寒湿痹) ลมมากระทบ </option>
+        <option value="fixedPain"> 2.痛痹 (风寒湿痹) ความเย็นมากระทบ</option>
+        <option value="stiffPain"> 3.着痹 (风寒湿痹) ความชื้นมากระทบ</option>
+        <option value="fengshirebi"> 4.风湿热痹 ลมความชื้นร้อนมากระทบ</option>
+        <option value="phlegmBloodStasis"> 4.痰瘀痹阻证  เสมหะเลือดคั่งอุดกลั้น</option>
+        <option value="liverKidneyDeficiency"> 5.肝肾两虚证  ตับเเละไตพร่อง </option>
+        <option value="qixuexu"> 6.气血两虚证  เลือดเเละลมปราณพร่อง </option>
+        <option value="hanrecuoza"> 7.寒热错杂证  han re cuoza </option>
+    </select>
+    
+    <select id="Lowbackpain">
+    <option value="">-- 9. ปวดเอว (腰痛 Lowbackpain)🦵🤕 --</option>
+    <option value="coldDampPain">1.寒湿腰痛 ความเย็นและความชื้นกระทบ </option>
+    <option value="shireyaotong">2.湿热腰痛 ความชื้นร้อนมากระทบ </option>
+    <option value="bloodStasisPain">3.瘀血腰痛 เลือดคั่ง </option>
+    <option value="kidneyDeficiencyPain">4.肾阴虚 ไตอินพร่อง </option>
+    <option value="shenyangxu">5.肾阳虚 ไตหยางพร่อง </option>
+
+</select>
+
+<select id="sciatica">
+    <option value="">-- 10.โรคปวดเส้นประสาทสะโพก (坐骨神经痛, sciatica)🍑🤕 --</option>
+    <option value="sciatica gen">1.根性坐骨神经痛</option>
+    <option value="sciatica gan">2.干性坐骨神经痛</option>
+</select>
+    
+  <select id="cervical">
+    <option value="">-- 11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️--</option>
+    <option value="xiyizhenduan">西医诊断</option>
+    <option value="cervicalType">1.颈型颈椎病 โรคกระดูกต้นคอชนิดทั่วไป</option>
+    <option value="nerveRootType">2.神经根型颈椎病 โรคกระดูกต้นคอชนิดเส้นประสาทถูกกดทับ</option>
+    <option value="vertebralArteryType">3.椎动脉型颈椎病 โรคกระดูกต้นคอชนิดหลอดเลือดแดงถูกกดทับ</option>
+    <option value="sympatheticType">4.交感神经型颈椎病 โรคกระดูกต้นคอชนิดระบบประสาทซิมพาเทติก</option>
+    <option value="spinalCordType">5.脊髓型颈椎病  โรคกระดูกต้นคอชนิดไขสันหลังถูกกดทับ</option>
+    <option value="mixedType">6.混合型型颈椎病  โรคกระดูกต้นคอชนิดผสม</option>
+    <option value="zhongyizhenduan">中医诊断</option>
+    <option value="coldObstruction">1.风寒痹阻 ลมเย็นมาอุดกลั้น </option>
+    <option value="qiBloodDeficiency">2.气血两虚 เลือดเเละลมปราณพร่อง </option>
+    <option value="qiBloodStagnation">3.气滞血瘀 เลือดเเละลมปราณติดขัด </option>
+    <option value="phlegmDampnessObstruction">4.痰湿阻络 เสมหะเเละความชื้นอุดกลั้นลมปราณ </option>
+
+</select>
+          
+       <select id="diarrhea">
+       <option value="">-- 12.อุจจาระร่วง (泄泻 Diarrhea)🤢💩--</option>
+           <option value="coldDamp">1.寒湿内盛证 ความเย็นอุดกลั้นภายใน </option>
+            <option value="hotDamp">2.湿热伤中证 ร้อนชื้นทำลายจงเจียว </option>
+            <option value="foodStagnation">3.食滞肠胃证 อาหารติดค้างที่ลำไส้-กระเพาะอาหาร</option>
+            <option value="spleenStomachDeficiency">4.脾胃虚弱证 ม้ามเเละกระเพาะพร่อง </option>
+            <option value="kidneyYangDeficiency">5.肾阳虚衰证 ไต-หยางพร่อง</option>
+            <option value="liverOveractingSpleen">6.肝气乘脾证 ลมปราณตับไปข่มการทำงานของม้าม</option>
+</select>  
+    
+       <select id="constipation">
+    <option value="">-- 13.ท้องผูก (便秘 Constipation)😖💩 --</option>
+    <option value="heatType">1.热秘 ท้องผูกแบบร้อน </option>
+    <option value="qiStagnationType">2.气秘 ท้องผูกแบบชี่ </option>
+    <option value="coldType">3.冷秘 ท้องผูกแบบเย็น </option>
+    <option value="qiDeficiencyType">4.气虚秘 ท้องผูกแบบลมปราณพร่อง </option>
+    <option value="bloodDeficiencyType">5.血虚秘 ท้องผูกแบบเลือดพร่อง </option>
+    <option value="yinDeficiencyType">6.阴虚秘 ท้องผูกแบบหยินพร่อง </option>
+    <option value="yangDeficiencyType">7.阳虚秘 ท้องผูกแบบหยางพร่อง </option>
+</select>
+      
+ <select id="vomiting">
+    <option value="">-- 14.อาเจียน (呕吐 Vomiting) 🤮--</option>
+    <option value="externalColdType">1.外邪犯胃证 ความเย็นจากภายนอกมากระทบ </option>
+    <option value="foodStagnationType">2.食滞内停证 อาหารติดคั่งค้างภายใน</option>
+    <option value="phlegmFluidType">3.痰饮内阻证 เสมหะและสารน้ำคั่งค้างภายใน </option>
+    <option value="liverQiOveractingStomachType">4.肝气犯胃证 ลมปราณตับไปกระทบกระเพาะ </option>
+    <option value="spleenStomachQiDeficiencyType">5.脾胃气虚证 ลมปราณม้ามและกระเพาะพร่อง </option>
+    <option value="spleenStomachYangDeficiencyType">6.脾胃阳虚证 หยางของม้าม-กระเพาะพร่อง </option>
+    <option value="stomachYinDeficiencyType">7.胃阴不足证 หยินของกระเพาะไม่เพียงพอ </option>
+</select>
+      
+    
+    <br><br>
+    <button onclick="showAnalysis()">วิเคราะห์</button>
+    <button onclick="resetForm()">รีเซ็ต</button>
+    <button onclick="window.location.href='drugchi.php'">ค้นหา中药/方剂</button>
+    <button onclick="window.location.href='home.php'">Home🏠</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function showAnalysis() {
+            const selectedSyndrome = document.getElementById('ana').value;
+            const selectedCough = document.getElementById('cough').value;
+            const selectedStroke = document.getElementById('stroke').value;
+             const selectedheadache = document.getElementById('headache').value;
+             const selectedarthritis = document.getElementById('arthritis').value;
+             const selecteddiarrhea = document.getElementById('diarrhea').value;
+              const selectedconstipation = document.getElementById('constipation').value;
+              const selectedvomiting = document.getElementById('vomiting').value;
+              const selecteddizziness = document.getElementById('dizziness').value;
+              const selectedcervical = document.getElementById('cervical').value;
+              const selectedinsomniaType = document.getElementById('insomniaType').value;
+               const selectedLowbackpain = document.getElementById('Lowbackpain').value;
+               const selectedsciatica = document.getElementById('sciatica').value;
+               const selectedstressDisorder = document.getElementById('stressDisorder').value;
+              
+             
+
+            let resultHTML = '';
+
+
+            
+
+            if (selectedSyndrome) {
+                switch (selectedSyndrome) {
+                    case 'coldWind':
+                        resultHTML += `
+                            <h3 class="result-title">1.โรคไข้หวัด (感冒 Common disease)</h3>
+                            <p class="result-title">证型🧑‍⚕️:风寒束表证 ลมเย็นมากระทบที่ปอด  </p>
+                            <p class="result-title">治疗方法💉:辛温解表 ใช้ยารสร้อนเผ็ด เพื่อขับเหงื่อและขับปัจจัยก่อโรคจากภายนอก  </p>
+                            <p class="result-title">运用方剂💊: 荆防达表汤或荆防败毒散加减</p>
+                            <p class="result-title">运用针灸主穴💊: 风池，迎香，合谷，列缺，曲池，大椎加减                     </p>
+                        `;
+                        break;
+                    case 'hotWind':
+                        resultHTML += `
+                            <h3 class="result-title">1.โรคไข้หวัด (感冒 Common disease)🤧</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风热犯表证 ลมร้อนมากระทบที่ปอด </p>
+                            <p class="result-title">治疗方法💉: 辛凉解表 ใช้ยารสเผ็ดเย็น เพื่อขับเหงื่อและขับปัจจัยก่อโรคจากภายนอก </p>
+                            <p class="result-title">运用方剂💊: 银翘散或葱豉桔梗汤加减 </p>
+                            <p class="result-title">运用针灸主穴💊: 风池，迎香，合谷，列缺，曲池，大椎加减                     </p>
+                        `;
+                        break;
+                     case 'dampHeat':
+                        resultHTML += `
+                            <h3 class="result-title">1.โรคไข้หวัด (感冒 Common disease)🤧</h3>
+                            <p class="result-title">证型🧑‍⚕️: 暑湿伤表证 ความชื้นร้อนภายนอกมากระทบ </p>
+                            <p class="result-title">治疗方法💉: 清暑祛湿解表 ขับความร้อนจากฤดูร้อน ขับความชื้นและขับปัจจัยก่อโรคจากภายนอก </p>
+                            <p class="result-title">运用方剂💊: 新加香薷饮加减</p>
+                            <p class="result-title">运用针灸主穴💊: 风池，迎香，合谷，列缺，曲池，大椎加减                     </p>
+                        `;
+                        break;
+                     case 'qiDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">1.โรคไข้หวัด (感冒 Common disease)🤧</h3>
+                            <p class="result-title">证型🧑‍⚕️: ลมปราณพร่อง 气虚感冒</p>
+                            <p class="result-title">治疗方法💉: 益气解表 บำรุง(เสริม) พลังงานชี่ พร้อมกับขับปัจจัยก่อโรคจากภายนอก </p>
+                            <p class="result-title">运用方剂💊: 参苏饮 </p>
+                            <p class="result-title">运用针灸主穴💊: 风池，迎香，合谷，列缺，曲池，大椎加减                     </p>
+                        `;
+                        break;
+                     case 'yinDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">1.โรคไข้หวัด (感冒 Common disease)🤧</h3>
+                            <p class="result-title">证型🧑‍⚕️: 阴虚感冒 อินพร่อง </p>
+                            <p class="result-title">治疗方法💉: 滋阴解表 บำรุงอิน เพิ่มความชุ่มชื้น พร้อมกับขับปัจจัยก่อโรคจากภายนอก </p>
+                            <p class="result-title">运用方剂💊: 加减葳蕤汤化裁</p>
+                            <p class="result-title">运用针灸主穴💊: 风池，迎香，合谷，列缺，曲池，大椎加减                     </p>
+                        `;
+                        break;
+                }
+            }
+
+            if (selectedCough) {
+                switch (selectedCough) {
+                    case 'hotCough':
+                        resultHTML += `
+                            <h3 class="result-title">2.โรคไอ (咳嗽 Cough)🤧💨</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风热犯肺证 ลมร้อนมากระทบที่ปอด </p>
+                            <p class="result-title">治疗方法💉: 疏风清热,宣肺止咳 ขับลม ขับความร้อน กระจายการทำงานของปอดและระงับการไอ </p>
+                            <p class="result-title">运用方剂💊: 桑菊饮加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天突， 中府 ，肺俞，列缺，合谷加减                     </p>
+
+                        `;
+                        break;
+                    case 'coldCough':
+                        resultHTML += `
+                            <h3 class="result-title">2.โรคไอ (咳嗽 Cough)🤧💨</h3>
+                            <p class="result-title">证型🧑‍⚕️:风寒袭肺证 ลมเย็นมากระทบที่ปอด </p>
+                            <p class="result-title">治疗方法💉: 疏风散寒,宣肺止咳 ขับลม กระจายความเย็น/ขับความเย็น กระจายการทำงานของปอด และระงับการไอ </p>
+                            <p class="result-title">运用方剂💊: 三拗汤合止嗽散加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天突， 中府 ，肺俞，列缺，合谷加减                     </p>
+                        `;
+                        break;
+                     case 'dryCough':
+                        resultHTML += `
+                            <h3 class="result-title">2.โรคไอ (咳嗽 Cough)🤧💨</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风燥伤肺证 ลมแห้งภายนอกมากระทบที่ปอด </p>
+                            <p class="result-title">治疗方法💉: 疏风清肺,润燥止咳 ขับลม( Clearing / ขับความร้อน) จากปอดเพิ่มความชุ่มชื้นและระงับการไอ </p>
+                            <p class="result-title">运用方剂💊: 桑杏汤加减和杏苏散加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天突， 中府 ，肺俞，列缺，合谷加减                     </p>
+                        `;
+                        break;
+                    case 'dampCough':
+                        resultHTML += `
+                            <h3 class="result-title">2.โรคไอ (咳嗽 Cough)🤧💨</h3>
+                            <p class="result-title">证型🧑‍⚕️: 痰湿蕴肺证 เสมหะและความชื้นมากระทบที่ปอด </p>
+                            <p class="result-title">治疗方法💉: 燥湿化痰,理气止咳 ดูดซับความชื้น ละลายเสมหะ(ปรับ)การไหลเวียนของชี่และระงับการไอ</p>
+                            <p class="result-title">运用方剂💊: 二陈平胃散合三子养亲汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天突， 中府 ，肺俞，列缺，合谷加减                     </p>
+                        `;
+                        break;
+                    case 'phlegmHeat':
+                        resultHTML += `
+                            <h3 class="result-title">2.โรคไอ (咳嗽 Cough)🤧💨</h3>
+                            <p class="result-title">证型🧑‍⚕️:  痰热郁肺证 เสมหะร้อนอุดกลั้นที่ปอด</p>
+                            <p class="result-title">治疗方法💉: 清热肃肺,豁痰止咳 ขับความร้อน ทำให้ปอดสงบลง และขจัดเสมหะเพื่อระงับการไอ</p>
+                            <p class="result-title">运用方剂💊: 清金化痰汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天突， 中府 ，肺俞，列缺，合谷加减                     </p>
+                        `;
+                        break;
+                    case 'liverFire':
+                        resultHTML += `
+                            <h3 class="result-title">2.โรคไอ (咳嗽 Cough)🤧💨</h3>
+                            <p class="result-title">证型🧑‍⚕️: 肝火犯肺证 ไฟตับมากกระทบปอด </p>
+                            <p class="result-title">治疗方法💉: 清肺泻肝,顺气降火 Clearing / ขับความร้อนจากปอด ขับความร้อน/ระบายจากตับ ปรับการไหลเวียนของชี่และลดไฟ </p>
+                            <p class="result-title">运用方剂💊: 黛蛤散合加减泻白散加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天突， 中府 ，肺俞，列缺，合谷加减                     </p>
+                        `;
+                        break;
+                    case 'lungYinDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">2.โรคไอ (咳嗽 Cough)🤧💨</h3>
+                            <p class="result-title">证型🧑‍⚕️: 肺阴亏耗证 สารอินปอดพร่อง </p>
+                            <p class="result-title">治疗方法💉: 滋阴润肺,化痰止咳 บำรุงอิน เพิ่มความชุ่มชื้นให้ปอด ละลายเสมหะ และระงับการไอ  </p>
+                            <p class="result-title">运用方剂💊: 沙参麦冬汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天突， 中府 ，肺俞，列缺，合谷加减                     </p>
+                        `;
+                        break;
+                }
+            }
+
+                 if (selectedheadache) {
+                switch (selectedheadache) {
+                    case 'hotWind':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风热证 (外感头痛) กลุ่มอาการลมร้อน </p>
+                            <p class="result-title">治疗方法💉: 疏风清热和络 ขับลม ขับความร้อน และปรับการไหลเวียนในเส้นลมปราณ  </p>
+                            <p class="result-title">运用方剂💊: 芎芷石膏汤加减 </p>
+                            <p class="result-title">针灸穴位：风池、大椎、列缺、曲池、合谷 </p>
+                        `;
+                        break;
+                    case 'dampWind':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风湿证 (外感头痛) กลุ่มอาการลมชื้น </p>
+                            <p class="result-title">治疗方法💉: 祛风胜湿通窍 ขับลม ขับความชื้น และเปิดทวาร </p>
+                            <p class="result-title">运用方剂💊: 羌活胜湿汤加减</p>
+                            <p class="result-title">针灸穴位：风池、大椎、列缺、曲池、合谷 </p>
+                        `;
+                        break;
+                     case 'coldWind':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风寒证 (外感头痛) กลุ่มอาการลมเย็น </p>
+                            <p class="result-title">治疗方法💉: 疏风散寒止痛 ขับลม กระจายความเย็น/ขับความเย็น  และบรรเทาอาการปวด </p>
+                            <p class="result-title">运用方剂💊: 川芎茶调散加减 </p>
+                            <p class="result-title">针灸穴位：风池、大椎、列缺、曲池、合谷 </p>
+                        `;
+                        break;
+                    case 'liverYang':
+                        resultHTML += `       drhy
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 肝阳证 (内伤头痛) กลุ่มอาการหยางตับ</p>
+                            <p class="result-title">治疗方法💉: 平肝潜阳息风 ปรับสมดุลตับ สงบหยางที่ลอยขึ้น และระงับลม  </p>
+                            <p class="result-title">运用方剂💊: 天麻钩藤饮加减 </p>
+                            <p class="result-title">针灸穴位：风池、大椎、列缺、曲池、合谷 、太冲、阳陵泉 </p>
+                            
+                        `;
+                        break;
+                     case 'kidneyDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 肾虚证 (内伤头痛) กลุ่มอาการไตพร่อง </p>
+                            <p class="result-title">治疗方法💉: 养阴补肾 填精生髓 บำรุงอิน เสริมไต เพิ่มสารจิง และสร้างไขกระดูก  </p>
+                            <p class="result-title">运用方剂💊: 大补元煎加减</p>
+                            <p class="result-title">针灸穴位：风池、大椎、列缺、曲池、合谷 、足三里、气海 </p>
+                        `;
+                        break;
+                       case 'qiBloodDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 气血虚证 (内伤头痛) กลุ่มอาการเลือดเเละลมปราณพร่อง </p>
+                            <p class="result-title">治疗方法💉: 补益气血 บำรุง และเพิ่มพลังชี่และเลือด  </p>
+                            <p class="result-title">运用方剂💊: 八珍汤加减 </p>
+                            <p class="result-title">针灸穴位：风池、大椎、列缺、曲池、合谷 、足三里、膈俞、气海 </p>
+                        `;
+                        break;
+                     case 'phlegmBlockage':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️:痰浊证 (内伤头痛)  กลุ่มอาการเสมหะเเละของเสีย </p>
+                            <p class="result-title">治疗方法💉: 健脾化痰，降逆止痛 บำรุงม้าม ละลายเสมหะ ลดการไหลย้อนกลับ และบรรเทาปวด</p>
+                            <p class="result-title">运用方剂💊: 半夏白术天麻汤加减 </p>
+                            <p class="result-title">针灸穴位：风池、大椎、列缺、曲池、合谷 、丰隆、中脘 </p>
+                            
+                        `;
+                        break;
+                     case 'bloodStasis':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 瘀血证 (内伤头痛) กลุ่มอาการเลือดคั่ง </p>
+                            <p class="result-title">治疗方法💉: 活血化瘀 通窍止痛 กระตุ้นการไหลเวียนเลือด ขับเลือด เปิดทวาร และบรรเทาปวด </p>
+                            <p class="result-title">运用方剂💊: 通窍活血汤加减</p>
+                            <p class="result-title">针灸穴位：风池、大椎、列缺、曲池、合谷 、阿是穴、膈俞、三阴交 </p>
+                        `;
+                        break;
+
+
+                        case 'tensionHeadache':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 紧张性头痛</p>
+                            <p class="result-title">治疗方法💉: 疏肝健脾，通络止痛 ปรับการไหลเวียนของตับ บำรุงม้าม เปิดทางเดินลมปราณ และบรรเทาปวด </p>
+                            <p class="result-title">运用方剂💊: 太阳  头维  风池  颈夹脊  太冲  足三里  三阴交</p>
+                        `;
+                        break;
+                          case 'migraine':
+                        resultHTML += `
+                            <h3 class="result-title">4.โรคปวดหัว (头痛 Headache)🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 偏头痛（migraine）</p>
+                            <p class="result-title">治疗方法💉: 疏泄肝胆，通经止痛 ปรับและขับของเสียจากตับ-ถุงน้ำดี เปิดการไหลเวียนในเส้นลมปราณและบรรเทาปวด </p>
+                            <p class="result-title">运用方剂💊: 太冲  足临泣  外关  丰隆  头维  风池  率谷  角孙
+</p>
+                        `;
+                        break;
+   
+                }
+            }
+            
+            
+            
+                     if (selecteddizziness) {
+                switch (selecteddizziness) {
+                    case 'liverYangRisingType':
+                        resultHTML += `
+                            <h3 class="result-title">5.เวียนศีรษะ (眩晕 Dizziness)🤢</h3>
+                            <p class="result-title">证型🧑‍⚕️: 肝阳上亢证 กลุ่มอาการ ลมปราณตับ-หยางลอยขึ้นด้านบน </p>
+                            <p class="result-title">治疗方法💉: 平肝潜阳,清火息风 ระงับความปั่นป่วนของตับ ดับไฟ และสงบลมภายใน</p>
+                            <p class="result-title">运用方剂💊: 天麻钩藤饮加减 </p>
+                            <p class="result-title">运用针灸主穴💊: 凤池，(百会+四神聪)， 内关，(太冲+合谷)，(足三里+三阴交)加减  </p>
+
+                            
+                        `;
+                        break;
+                    case 'qiBloodDeficiencyType':
+                        resultHTML += `
+                            <h3 class="result-title">5.เวียนศีรษะ (眩晕 Dizziness)🤢</h3>
+                            <p class="result-title">证型🧑‍⚕️:气血亏虚证 กลุ่มอาการ เลือดและลมปราณพร่อง </p>
+                            <p class="result-title">治疗方法💉: 补益气血,调养心脾 บำรุงพลังและเลือด ปรับสมดุลหัวใจกับม้าม</p>
+                            <p class="result-title">运用方剂💊: 归脾汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 凤池，(百会+四神聪)， 内关，(太冲+合谷)，(足三里+三阴交)加减             </p>
+                        `;
+                        break;
+                     case 'kidneyJingDeficiencyType':
+                        resultHTML += `
+                            <h3 class="result-title">5.เวียนศีรษะ (眩晕 Dizziness)🤢</h3>
+                            <p class="result-title">证型🧑‍⚕️:肾精不足证 กลุ่มอาการ จิงไตไม่เพียงพอ </p>
+                            <p class="result-title">治疗方法💉: 滋养肝肾,益精填髓 บำรุงตับและไต เสริมสารจำเป็นและเติมเต็มไขกระดูก</p>
+                            <p class="result-title">运用方剂💊: 左归丸加减 </p>
+                            <p class="result-title">运用针灸主穴💊: 凤池，(百会+四神聪)， 内关，(太冲+合谷)，(足三里+三阴交)加减       </p>
+                        `;
+                        break;
+                    case 'phlegmDampObstructionType':
+                        resultHTML += `       drhy
+                            <h3 class="result-title">5.เวียนศีรษะ (眩晕 Dizziness)🤢</h3>
+                            <p class="result-title">证型🧑‍⚕️:痰湿中阻证 กลุ่มอาการ เสมหะและความชื้นอุดกลั้นจงเจียว</p>
+                            <p class="result-title">治疗方法💉: 化痰祛湿,健脾和胃 ขจัดเสมหะและความชื้น บำรุงม้ามและปรับสมดุลกระเพาะ</p>
+                            <p class="result-title">运用方剂💊: 半夏白术天麻汤加减 </p>
+                            <p class="result-title">运用针灸主穴💊: 凤池，(百会+四神聪)， 内关，(太冲+合谷)，(足三里+三阴交)加减      </p>
+                        `;
+                        break;
+                     case 'bloodStasisObstructionType':
+                        resultHTML += `
+                            <h3 class="result-title">5.เวียนศีรษะ (眩晕 Dizziness)🤢</h3>
+                            <p class="result-title">证型🧑‍⚕️:瘀血阻窍证 กลุ่มอาการ เลือดคั่งอุดกลั้นทวาร </p>
+                            <p class="result-title">治疗方法💉: 祛瘀生新,活血通窍 ขับเลือด stagnant กระตุ้นการไหลเวียนและเปิดทวาร </p>
+                            <p class="result-title">运用方剂💊: 通窍活血汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 凤池，(百会+四神聪)， 内关，(太冲+合谷)，(足三里+三阴交)加减      </p>
+                        `;
+                        break;
+                      
+   
+                }
+            }
+            
+             if (selectedinsomniaType) {
+                switch (selectedinsomniaType) {
+                    case 'liverFire':
+                        resultHTML += `
+                            <h3 class="result-title">6. นอนไม่หลับ 不寐 (Insomnia)😴❌</h3>
+                            <p class="result-title">证型🧑‍⚕️: 肝郁化火 กลุ่มอาการ ลมปราณตับอุดกลั้นเป็นไฟ </p>
+                            <p class="result-title">治疗方法💉: 清肝泻火，镇心安神 ระบายไฟที่ตับ ลดความร้อน, ปรับจิตใจเสิน ทำจิตใจสงบ</p>
+                            <p class="result-title">运用方剂💊: 龙胆泻肝汤加减 </p>
+                            <p class="result-title">运用针灸主穴💊: 百会，四神聪，太阳，神门，通里， 内关， 合谷+太冲，足三里+三阴交，加减                     </p>
+                        `;
+                        break;
+                    case 'spleenHeartDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">6. นอนไม่หลับ 不寐 (Insomnia)😴❌</h3>
+                            <p class="result-title">证型🧑‍⚕️: 心脾亏虚 กลุ่มอาการ ม้ามและหัวใจพร่อง </p>
+                            <p class="result-title">治疗方法💉: 补益气血,调养心脾 เสริมชี่และเลือด, บำรุงหัวใจและม้าม</p>
+                            <p class="result-title">运用方剂💊: 归脾汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 百会，四神聪，太阳，神门，通里， 内关， 合谷+太冲，足三里+三阴交，加减     
+                        `;
+                        break;
+                          case 'heartKidneyDisharmony':
+                        resultHTML += `
+                            <h3 class="result-title">6. นอนไม่หลับ 不寐 (Insomnia)😴❌</h3>
+                            <p class="result-title">证型🧑‍⚕️: 心肾不交 กลุ่มอาการ หัวใจและไตทำงานไม่สมานกัน </p>
+                            <p class="result-title">治疗方法💉: 滋阴降火，交通心神 บำรุงอิน ลดความร้อน, และปรับสมดุลจิตใจ</p>
+                            <p class="result-title">运用方剂💊: 六味地黄丸合交泰丸加减</p>
+                            <p class="result-title">运用针灸主穴💊: 百会，四神聪，太阳，神门，通里， 内关， 合谷+太冲，足三里+三阴交，加减     
+                        `;
+                        break;
+                             case 'heartGallbladderDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">6. นอนไม่หลับ 不寐 (Insomnia)😴❌</h3>
+                            <p class="result-title">证型🧑‍⚕️: 心胆气虚 กลุ่มอาการ ลมปราณหัวใจและถุงน้ำดีพร่อง </p>
+                            <p class="result-title">治疗方法💉: 益气镇惊，安神定志 สริมชี่ ป้องกันความตื่นกลัว, ทำจิตใจสงบเเละปรับเสิน</p>
+                            <p class="result-title">运用方剂💊: 安神定志丸和酸枣仁汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 百会，四神聪，太阳，神门，通里， 内关， 合谷+太冲，足三里+三阴交，加减     
+                        `;
+                        break;
+                        
+                            case 'spleenStomachDisharmony':
+                        resultHTML += `
+                            <h3 class="result-title">6. นอนไม่หลับ 不寐 (Insomnia)😴❌</h3>
+                            <p class="result-title">证型🧑‍⚕️: 脾胃不和 กลุ่มอาการ ม้ามและกระเพาะพร่อง </p>
+                            <p class="result-title">治疗方法💉: 调和脾胃，健脾养心，安神止寐</p>
+                            <p class="result-title">运用方剂💊: 归脾汤+安神定志丸加减</p>
+                            <p class="result-title">运用针灸主穴💊: 百会，四神聪，太阳，神门，通里， 内关， 合谷+太冲，足三里+三阴交，加减     
+                        `;
+                        break;
+                        
+                            case 'yinDeficiencyFire':
+                        resultHTML += `
+                            <h3 class="result-title">6. นอนไม่หลับ 不寐 (Insomnia)😴❌</h3>
+                            <p class="result-title">证型🧑‍⚕️: 阴虚火旺 กลุ่มอาการ หยินพร่องเกิดไฟลอยขึ้นด้านบน </p>
+                            <p class="result-title">治疗方法💉: 滋阴清火，养心安神</p>
+                            <p class="result-title">运用方剂💊: 黄连阿胶汤+天王补心丹加减</p>
+                            <p class="result-title">运用针灸主穴💊: 百会，四神聪，太阳，神门，通里， 内关， 合谷+太冲，足三里+三阴交，加减     
+                        `;
+                        break;
+                        
+                             case 'phlegmHeatDisturbance':
+                        resultHTML += `
+                            <h3 class="result-title">6. นอนไม่หลับ 不寐 (Insomnia)😴❌</h3>
+                            <p class="result-title">证型🧑‍⚕️: 痰热内扰 กลุ่มอาการ เกิดเสมหะร้อนภายใน </p>
+                            <p class="result-title">治疗方法💉: 清火痰热，和中安神 ขจัดความร้อนและเสมหะ, ปรับสมดุลกระเพาะและทำจิตใจสงบ</p>
+                            <p class="result-title">运用方剂💊: 黄连温胆汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 百会，四神聪，太阳，神门，通里， 内关， 合谷+太冲，足三里+三阴交，加减     
+                        `;
+                        break;
+            
+            
+            	 }
+            }
+            
+					
+                    if (selectedstressDisorder) {
+                switch (selectedstressDisorder) {
+                    case 'liverQiStagnation':
+                        resultHTML += `
+                            <h3 class="result-title">7. โรคเครียด (郁证 stressDisorder)😰</h3>
+                            <p class="result-title">证型🧑‍⚕️:肝气郁结 กลุ่มอาการ ลมปราณตับอุดกลั้น </p>
+                            <p class="result-title">治疗方法💉: 疏肝解郁，理气畅中 ระบายตับ คลายความอึดอัด, ปรับชี่ให้ไหลเวียนดีและกระเพาะสมดุล</p>
+                            <p class="result-title">运用方剂💊: 柴胡疏肝散加减. </p>
+                            <p class="result-title">运用针灸主穴💊: 水沟，内关，神门，太冲加减                     </p>
+
+                        
+
+                        `;
+                        break;
+                        
+                         case 'QiTransformingToFire':
+                        resultHTML += `
+                            <h3 class="result-title">7. โรคเครียด (郁证 stressDisorder)😰</h3>
+                            <p class="result-title">证型🧑‍⚕️:气郁化火 กลุ่มอาการ ลมปราณอุดกลั้นเปลี่ยนเป็นไฟ </p>
+                            <p class="result-title">治疗方法💉: 疏肝解郁，清肝泻火 ระบายตับ คลายความอึดอัด, ทำความสะอาดตับ ลดความร้อนในตับ</p>
+                            <p class="result-title">运用方剂💊: 丹栀逍遥散加减. </p>
+                            <p class="result-title">运用针灸主穴💊: 水沟，内关，神门,(开四关 合谷+太冲)加减   </p>
+                        `;
+                        break;
+                         case 'bloodStasis':
+                        resultHTML += `
+                            <h3 class="result-title">7. โรคเครียด (郁证 stressDisorder)😰</h3>
+                            <p class="result-title">证型🧑‍⚕️:血行郁滞 กลุ่มอาการ การไหลเวียนเลือดติดขัด</p>
+                            <p class="result-title">治疗方法💉: 活血化瘀，理气解郁 กระตุ้นเลือดให้ไหลเวียน ขจัดการคั่งของเลือด, ปรับชี่คลายความอึดอัด</p>
+                            <p class="result-title">运用方剂💊: 血府逐瘀汤加减. </p>
+                            <p class="result-title">运用针灸主穴💊: 水沟，内关，神门,(开四关 合谷+太冲)加减   </p>
+                        `;
+                        break;
+                         case 'phlegmQiObstruction':
+                        resultHTML += `
+                            <h3 class="result-title">7. โรคเครียด (郁证 stressDisorder)😰</h3>
+                            <p class="result-title">证型🧑‍⚕️:痰气郁结 กลุ่มอาการ เสมหะและลมปราณติดขัด</p>
+                            <p class="result-title">治疗方法💉: 行气开郁，化痰散结 ทำให้ชี่ไหลเวียน คลายความอึดอัด, สลายเสมหะและการอุดกั้น</p>
+                            <p class="result-title">运用方剂💊: 半夏厚朴汤加减. </p>
+                            <p class="result-title">运用针灸主穴💊: 水沟，内关，神门,(开四关 合谷+太冲)加减   </p>
+                        `;
+                        break;
+                            case 'heartSpleenDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">7. โรคเครียด (郁证 stressDisorder)😰</h3>
+                            <p class="result-title">证型🧑‍⚕️:心神失养 กลุ่มอาการ หัวใจและเสินขาดการบำรุง</p>
+                            <p class="result-title">治疗方法💉: 甘润缓急，养心安神 รสหวานช่วยชุ่มและผ่อนความตึง, บำรุงหัวใจ ทำจิตใจสงบ</p>
+                            <p class="result-title">运用方剂💊: 甘麦大枣汤加减. </p>
+                            <p class="result-title">运用针灸主穴💊: 水沟，内关，神门,(开四关 合谷+太冲)加减   </p>
+                        `;
+                        break;
+                            case 'spleenHeartYinDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">7. โรคเครียด (郁证 stressDisorder)😰</h3>
+                            <p class="result-title">证型🧑‍⚕️:心脾两虚 กลุ่มอาการ ม้ามและหัวใจพร่อง</p>
+                            <p class="result-title">治疗方法💉: 健脾养心，补益气血 บำรุงม้ามและหัวใจ, เสริมชี่และเลือด</p>
+                            <p class="result-title">运用方剂💊: 归脾汤加减. </p>
+                            <p class="result-title">运用针灸主穴💊: 水沟，内关，神门,(开四关 合谷+太冲)加减   </p>
+                        `;
+                        break;
+                             case 'heartKidneyYinDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">7. โรคเครียด (郁证 stressDisorder)😰</h3>
+                            <p class="result-title">证型🧑‍⚕️:心肾阴虚 กลุ่มอาการ หัวใจ-ไตหยินพร่อง</p>
+                            <p class="result-title">治疗方法💉: 滋养心肾 บำรุงหัวใจและไต</p>
+                            <p class="result-title">运用方剂💊: 天王补心丹合六味地黄丸加减加减. </p>
+                            <p class="result-title">运用针灸主穴💊: 水沟，内关，神门,(开四关 合谷+太冲)加减   </p>
+                        `;
+                        break;
+                         case 'liverYinDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">7. โรคเครียด (郁证 stressDisorder)😰</h3>
+                            <p class="result-title">证型🧑‍⚕️:肝阴亏虚 กลุ่มอาการ ตับหยินพร่อง</p>
+                            <p class="result-title">治疗方法💉: 滋养阴精，补益肝肾 บำรุงอินและสารจิง, เสริมตับและไต</p>
+                            <p class="result-title">运用方剂💊: 滋水清肝饮加减. </p>
+                            <p class="result-title">运用针灸主穴💊: 水沟，内关，神门,(开四关 合谷+太冲)加减   </p>
+                        `;
+                        break;
+                        
+                        
+                        
+                        
+                        
+                        	 }
+            }
+            
+                    
+                    
+
+                    // วิเคราะห์กลุ่มอาการปวด
+                 if (selectedarthritis) {
+                switch (selectedarthritis) {
+                    case 'movingPain':
+                        resultHTML += `
+                            <h3 class="result-title">8.โรคปวด (痹症 Arthritis)🤕💢</h3>
+                            <p class="result-title">证型🧑‍⚕️: 行痹 (风寒湿痹) กลุ่มอาการ ลมมากระทบ </p>
+                            <p class="result-title">治疗方法💉: 祛风通络，散寒除湿 ขับลม ทำให้เส้นลมปราณโล่ง, สลายความเย็น กำจัดความชื้น</p>
+                            <p class="result-title">运用方剂💊: 防风汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: (阿是穴 +局部地位疼痛)，大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟， 加减       </p>
+                        `;
+                        break;
+                    case 'fixedPain':
+                        resultHTML += `
+                            <h3 class="result-title">8.โรคปวด (痹症 Arthritis)🤕💢</h3>
+                            <p class="result-title">证型🧑‍⚕️: 痛痹 (风寒湿痹) กลุ่มอาการ ความเย็นมากระทบ </p>
+                            <p class="result-title">治疗方法💉: 散寒通络，祛风除湿 สลายความเย็น ทำให้เส้นลมปราณโล่ง, ขับลม กำจัดความชื้น</p>
+                            <p class="result-title">运用方剂💊: 乌头汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: (阿是穴 +局部地位疼痛)，大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟， 加减       </p>
+                        `;
+                         break;
+                    
+                    case 'stiffPain':
+                        resultHTML += `
+                            <h3 class="result-title">8.โรคปวด (痹症 Arthritis)🤕💢</h3>
+                            <p class="result-title">证型🧑‍⚕️: 着痹 (风寒湿痹) กลุ่มอาการ ความชื้นมากระทบ </p>
+                            <p class="result-title">治疗方法💉: 除湿通络，祛风散寒 กำจัดความชื้น ทำให้เส้นลมปราณโล่ง, ขับลม สลายความเย็น</p>
+                            <p class="result-title">运用方剂💊: 薏苡仁汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: (阿是穴 +局部地位疼痛)，大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟， 加减       </p>
+                        `;
+                         break;
+
+                          case 'fengshirebi':
+                        resultHTML += `
+                            <h3 class="result-title">8.โรคปวด (痹症 Arthritis)🤕💢</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风湿热痹  ลมความชื้นร้อนมากระทบ </p>
+                            <p class="result-title">治疗方法💉: 清热通络，祛风除湿 กำจัดความร้อน ทำให้เส้นลมปราณโล่ง, ขับลม สลายความชื้น</p>
+                            <p class="result-title">运用方剂💊: 白虎加桂枝汤，宣痹汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: (阿是穴 +局部地位疼痛)，大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟， 加减       </p>
+                        `;
+                         break;
+                        
+                    case 'phlegmBloodStasis':
+                        resultHTML += `
+                            <h3 class="result-title">8.โรคปวด (痹症 Arthritis)🤕💢</h3>
+                            <p class="result-title">证型🧑‍⚕️:痰瘀痹阻证 กลุ่มอาการ เสมหะเลือดคั่งอุดกลั้น </p>
+                            <p class="result-title">治疗方法💉: 化痰行瘀，蠲痹通络 สลายเสมหะ กระตุ้นการไหลเวียนเลือด, ขจัดอาการปวดจากการอุดกั้น ทำให้เส้นลมปราณโล่ง</p>
+                            <p class="result-title">运用方剂💊: 双合汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: (阿是穴 +局部地位疼痛)，大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟， 加减       </p>
+                        `;
+                         break;
+
+                    case 'liverKidneyDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">8.โรคปวด (痹症 Arthritis)🤕💢</h3>
+                            <p class="result-title">证型🧑‍⚕️:肝肾两虚证  กลุ่มอาการ ตับเเละไตพร่อง </p>
+                            <p class="result-title">治疗方法💉:培补肝肾，舒筋止痛 บำรุงและเสริมตับกับไต, คลายเส้นเอ็น บรรเทาอาการปวด  </p>
+                            <p class="result-title">运用方剂💊: 独活寄生汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: (阿是穴 +局部地位疼痛)，大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟， 加减       </p>
+                        `;
+                         break;
+
+
+                         case 'qixuexu':
+                        resultHTML += `
+                            <h3 class="result-title">8.โรคปวด (痹症 Arthritis)🤕💢</h3>
+                            <p class="result-title">证型🧑‍⚕️:气血两虚证  เลือดเเละลมปราณพร่อง  </p>
+                            <p class="result-title">治疗方法💉:益气养血，和营通络 บำรุงเลือดเเละลมปราณ  </p>
+                            <p class="result-title">运用方剂💊: 黄芪桂枝五物汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: (阿是穴 +局部地位疼痛)，大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟， 加减       </p>
+                        `;
+                         break;
+
+                           case 'hanrecuoza':
+                        resultHTML += `
+                            <h3 class="result-title">8.โรคปวด (痹症 Arthritis)🤕💢</h3>
+                            <p class="result-title">证型🧑‍⚕️:寒热错杂证  han re cuoza  </p>
+                            <p class="result-title">治疗方法💉:温经散寒，清热除湿 อบอุ่นเส้นลมปราณ ขับความเย็น ขจัดร้อนเเละความชื้น  </p>
+                            <p class="result-title">运用方剂💊: 桂枝芍药知母汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: (阿是穴 +局部地位疼痛)，大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟， 加减       </p>
+                        `;
+                         break;
+
+                     }
+            }
+            
+             // วิเคราะห์กลุ่มอาการปวดเอว
+                 if (selectedLowbackpain) {
+                switch (selectedLowbackpain) {
+                    case 'coldDampPain':
+                        resultHTML += `
+                            <h3 class="result-title">9. ปวดเอว (腰痛 Lowbackpain)🦵🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️:寒湿腰痛 กลุ่มอาการ ความเย็นและความชื้นกระทบ</p>
+                            <p class="result-title">治疗方法💉: 散寒行瘀，温经通络： ขับความเย็นความชื้นออก ทำให้เลือดเเละลมปราณเดินได้ดี</p>
+                            <p class="result-title">运用方剂💊: 甘姜苓术汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟，阿是穴  加减                     </p>
+
+ 
+
+                        `;
+                        break;
+                         case 'bloodStasisPain':
+                        resultHTML += `
+                            <h3 class="result-title">9. ปวดเอว (腰痛 Lowbackpain)🦵🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️:瘀血腰痛 กลุ่มอาการ เลือดคั่ง </p>
+                            <p class="result-title">治疗方法💉: 活血化瘀，通络止痛：สลายลิ่มเลือดอุดกลั้น ทะลวงเส้นลมปราณ</p>
+                            <p class="result-title">运用方剂💊: 身痛逐瘀汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟，阿是穴  加减  
+                        `;
+                        break;
+                            
+                          case 'shireyaotong':
+                        resultHTML += `
+                            <h3 class="result-title">9. ปวดเอว (腰痛 Lowbackpain)🦵🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 湿热腰痛 กลุ่มอาการ ความชื้นร้อนมากระทบ</p>
+                            <p class="result-title">治疗方法💉: 清热利湿，通络止痛：ขับความร้อนความชื้น ทะลวงเส้นลมปราณหยุดปวด</p>
+                            <p class="result-title">运用方剂💊: 四秒丸加减</p>
+                            <p class="result-title">运用针灸主穴💊: 大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟，阿是穴  加减  
+                        `;
+                        break;
+
+
+
+                         case 'kidneyDeficiencyPain':
+                        resultHTML += `
+                            <h3 class="result-title">9. ปวดเอว (腰痛 Lowbackpain)🦵🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️:肾阴虚腰痛 กลุ่มอาการ ไตพร่อง </p>
+                            <p class="result-title">治疗方法💉: 滋补肾阴，濡养筋脉：บำรุงไตอิน ซ่อมเเซมเส้นเอ็น</p>
+                            <p class="result-title">运用方剂💊: 左归丸加减</p>
+                            <p class="result-title">运用针灸主穴💊: 大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟，阿是穴  加减  
+                        `;
+                        break;
+
+                         case 'shenyangxu':
+                        resultHTML += `
+                            <h3 class="result-title">9. ปวดเอว (腰痛 Lowbackpain)🦵🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️: 肾阳虚 กลุ่มอาการ ไตหยางพร่อง</p>
+                            <p class="result-title">治疗方法💉: 补肾壮阳，温通经脉：บำรุงไตหยาง อบอุ่นเส้นลมปราณ</p>
+                            <p class="result-title">运用方剂💊: 右归丸加减</p>
+                            <p class="result-title">运用针灸主穴💊: 大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟，阿是穴  加减  
+                        `;
+                        break;
+
+
+
+				          }
+            }
+            
+            
+            // วิเคราะห์กลุ่มอาการปวดเอว
+                 if (selectedsciatica) {
+                switch (selectedsciatica) {
+                    case 'sciatica gen':
+                        resultHTML += `
+                            <h3 class="result-title">10. โรคปวดเส้นประสาทสะโพก (坐骨神经痛, sciatica)🦵🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️:根性坐骨神经痛</p>
+                            <p class="result-title">治疗方法💉: 活血，通经止痛 สลายเลือดคั่ง ทะลวงเส้นลมปราณ หยุดปวด</p>
+                            <p class="result-title">运用针灸主穴💊: 大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟，阿是穴  加减  
+                        `;
+                        break;
+                         case 'sciatica gan':
+                        resultHTML += `
+                            <h3 class="result-title">10. โรคปวดเส้นประสาทสะโพก (坐骨神经痛, sciatica)🦵🤕</h3>
+                            <p class="result-title">证型🧑‍⚕️:干性坐骨神经痛</p>
+                            <p class="result-title">治疗方法💉: 活血，通经止痛 สลายเลือดคั่ง ทะลวงเส้นลมปราณ หยุดปวด </p>
+                            <p class="result-title">运用针灸主穴💊: 大肠俞，腰夹脊，环跳，委中，阳陵泉，悬钟，丘墟，阿是穴  加减  
+                        `;
+                        break;
+                        
+                        	          }
+            }
+            
+						 // วิเคราะห์กลุ่มกระดูกต้นคอ
+                 if (selectedcervical) {
+                switch (selectedcervical) {
+                    case 'cervicalType':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️: 颈型颈椎病 (cervical Type) โรคกระดูกต้นคอชนิดทั่วไป</p>
+                            <p class="result-title">治疗方法💉: 通络止痛 ทะลวงเส้นลมปราณ หยุดปวด</p>
+                            <p class="result-title">运用方剂💊: 天柱、风池、大椎、颈夹脊、外关、后溪、阿是穴。</p>
+                        `;
+                        break;
+                    case 'nerveRootType':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️: 神经根型颈椎病 (nerve Root Type ) โรคกระดูกต้นคอชนิดเส้นประสาทถูกกดทับ</p>
+                            <p class="result-title">治疗方法💉: 通络止痛 ทะลวงเส้นลมปราณ หยุดปวด</p>
+                            <p class="result-title">运用方剂💊: 天柱、风池、大椎、颈夹脊、外关、后溪、阿是穴。</p>
+                        `;
+                         break;
+                         
+                          case 'vertebralArteryType':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️: 椎动脉型颈椎病 (vertebral Artery Type ) โรคกระดูกต้นคอชนิดหลอดเลือดแดงถูกกดทับ</p>
+                            <p class="result-title">治疗方法💉: 通络止痛 ทะลวงเส้นลมปราณ หยุดปวด</p>
+                            <p class="result-title">运用方剂💊: 天柱、风池、大椎、颈夹脊、外关、后溪、阿是穴。</p>
+                        `;
+                         break;
+                           case 'sympatheticType':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️: 交感神经型颈椎病 (sympathetic Type) โรคกระดูกต้นคอชนิดระบบประสาทซิมพาเทติก</p>
+                            <p class="result-title">治疗方法💉: 通络止痛 ทะลวงเส้นลมปราณ หยุดปวด</p>
+                            <p class="result-title">运用方剂💊: 天柱、风池、大椎、颈夹脊、外关、后溪、阿是穴。</p>
+                        `;
+                         break;
+                         
+                             case 'spinalCordType':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️: 脊髓型颈椎病 (spinal Cord Type) โรคกระดูกต้นคอชนิดไขสันหลังถูกกดทับ</p>
+                            <p class="result-title">治疗方法💉: 通络止痛 ทะลวงเส้นลมปราณ หยุดปวด</p>
+                            <p class="result-title">运用方剂💊: 天柱、风池、大椎、颈夹脊、外关、后溪、阿是穴。</p>
+                        `;
+                         break;
+                         
+                              case 'mixedType':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️: 混合型型颈椎病 (mixedType) โรคกระดูกต้นคอชนิดผสม</p>
+                            <p class="result-title">治疗方法💉: 通络止痛 ทะลวงเส้นลมปราณ หยุดปวด</p>
+                            <p class="result-title">运用方剂💊: 天柱、风池、大椎、颈夹脊、外关、后溪、阿是穴。</p>
+                        `;
+                         break;
+                         
+                               case 'coldObstruction':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风寒痹阻 กลุ่มอาการ ลมเย็นมาอุดกลั้น </p>
+                            <p class="result-title">治疗方法💉: 温经散寒、通络止痛 อบอุ่นเส้นลมปราณขับความเย็น ทะลวงเส้นลมปราณหยุดปวด </p>
+                            <p class="result-title">运用方剂💊: 天柱、风池、大椎、颈夹脊、外关、后溪、阿是穴。
+</p>
+                        `;
+                         break;
+                         
+                                case 'qiBloodDeficiency':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️: 气血两虚 กลุ่มอาการ เลือดเเละลมปราณพร่อง </p>
+                            <p class="result-title">治疗方法💉: 益气养血、通络行痹 บำรุงเลือดเเละลมปราณ ทะลวงเส้นลมปราณ</p>
+                            <p class="result-title">运用方剂💊: 天柱、风池、大椎、颈夹脊、外关、后溪、阿是穴。
+</p>
+                        `;
+                         break;
+                         
+                         
+                                     case 'qiBloodStagnation':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️:气滞血瘀 กลุ่มอาการ เลือดเเละลมปราณติดขัด </p>
+                            <p class="result-title">治疗方法💉: 行气活血、化瘀通络，止痛  ทะลวงเส้นลมปราณ สลายเลือดคั่ง หยุดปวด</p>
+                            <p class="result-title">运用方剂💊: 风池、大椎、颈夹脊、阿是穴
+</p>
+                        `;
+                         break;
+                         
+                                     case 'phlegmDampnessObstruction':
+                        resultHTML += `
+                            <h3 class="result-title">11.โรคกระดูกต้นคอ (颈椎病 Cervical)🤕💆‍♂️</h3>
+                            <p class="result-title">证型🧑‍⚕️:痰湿阻络 กลุ่มอาการ เสมหะเเละความชื้นอุดกลั้นลมปราณ</p>
+                            <p class="result-title">治疗方法💉: 祛痰化湿、通络 ขับเสมหะเเละความชื้น ทะลวงเส้นลมปราณ </p>
+                            <p class="result-title">运用方剂💊: 百会、风池、天柱、颈5夹脊、脾俞、丰隆
+</p>
+                        `;
+                         break;
+                         
+                         
+                 
+                         
+                         
+                
+                    
+               
+                     }
+            }
+
+
+
+            if (selectedStroke) {
+                switch (selectedStroke) {
+                    case 'liverYangRising':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)(中经络)</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风阳上扰 กลุ่มอาการ ลมหยางลอยขึ้นด้านบน </p>
+                            <p class="result-title">治疗方法💉: 平肝潜阳，清肝泻火 ปรับสมดุลหยางของตับ ขับไฟตับ  </p>
+                            <p class="result-title">运用方剂💊: 天麻钩藤饮加减</p>
+                            <p class="result-title">运用针灸主穴💊: 基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+
+
+                            
+
+                        `;
+                        break;
+                    case 'windPhlegm':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)(中经络)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风痰入络 กลุ่มอาการ ลมเเละเสมหะเข้าอุดกลั้นเส้นลมปราณ</p>
+                            <p class="result-title">治疗方法💉: 祛风，化痰通络 ขับลมและเสมหะออกจากเส้นลมปราณ</p>
+                            <p class="result-title">运用方剂💊: 半夏白术天麻汤加减 </p>
+                            <p class="result-title">运用针灸主穴💊:基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+
+
+                          case 'yinxufengdong':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)(中经络)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️:阴虚风动 กลุ่มอาการ อินพร่องลมภายในต้ง </p>
+                            <p class="result-title">治疗方法💉: 滋养肝肾，息风滋阴 บำรุงตับเเละไต ขับลมเสียบำรุงอิน </p>
+                            <p class="result-title">运用方剂💊: 镇肝熄风汤加减 </p>
+                            <p class="result-title">运用针灸主穴💊:基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+
+
+
+
+
+                        
+                    case 'severePhlegmHeat':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)(中风闭证)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️: 痰热瘀闭 กลุ่มอาการ เสมหะร้อนอุดกลั้นมาก </p>
+                            <p class="result-title">治疗方法💉: 清热化痰，醒神开窍 ขับเสมหะร้อนและเลือดคั่ง กระตุ้นเสินเปิดทวารสมอง </p>
+                            <p class="result-title">运用方剂💊: 羚羊钩藤汤配合灌服或鼻饲安宫牛黄丸加减</p>
+                            <p class="result-title">运用针灸主穴💊: 基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+                     case 'phlegmHeat':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️: 痰热腑实 กลุ่มอาการ เสมหะร้อนอุดกลั้น </p>
+                            <p class="result-title">治疗方法💉: 熄风化痰，通腑泄热 ขับเสมหะร้อนออกจากร่างกาย </p>
+                            <p class="result-title">运用方剂💊: 桃仁承气汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+
+                     case 'dampPhlegmObstruction':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️: 痰湿蒙蔽 กลุ่มอาการ เสมหะเเละความชื้นอุดกลั้น </p>
+                            <p class="result-title">治疗方法💉: 温阳化痰，醒神开窍 ขับเสมหะและความชื้นออก </p>
+                            <p class="result-title">运用方剂💊: 涤痰汤配合灌服或鼻饲苏合香丸加减</p>
+                            <p class="result-title">运用针灸主穴💊: 基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+
+                    case 'qiCollapse':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️: 元气败脱，神明散乱 กลุ่มอาการ พลังชี่หลุดลอย เเตกกระจาย </p>
+                            <p class="result-title">治疗方法💉: 益气回阳固脱 ฟื้นฟูการไหลเวียนของพลัง </p>
+                            <p class="result-title">运用方剂💊: 参附汤+生脉散加减</p>
+                            <p class="result-title">运用针灸主穴💊: 基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+                    case 'qiBloodDeficiencyRecovery':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)(后遗症期)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️: 气虚，血瘀，络瘀 กลุ่มอาการ เลือดเเละลมปราณพร่อง ระยะฟื้นฟู   </p>
+                            <p class="result-title">治疗方法💉: 益气养血，化瘀通络 บำรุงเลือดและลมปราณสลายเลือดคั่ง</p>
+                            <p class="result-title">运用方剂💊: 补阳还五汤+四物汤加减</p>
+                            <p class="result-title">运用针灸主穴💊: 基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+                    case 'windPhlegmStasisRecovery':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)(后遗症期)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️: 风痰瘀阻 กลุ่มอาการ ลมปราณเสมหะอุดกลั้น ระยะฟื้นฟู </p>
+                            <p class="result-title">治疗方法💉:  祛风化痰，行瘀通络 ฟื้นฟูการไหลเวียนของพลัง ขับลมขับเสมหะ</p>
+                            <p class="result-title">运用方剂💊: 解语丹加减</p>
+                            <p class="result-title">运用针灸主穴💊: 基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+                         case 'ganshenkuixu':
+                        resultHTML += `
+                            <h3 class="result-title">3.โรคหลอดเลือดสมอง (中风 Stroke)(后遗症期)🧑‍🦽</h3>
+                            <p class="result-title">证型🧑‍⚕️: 肝肾亏虚 กลุ่มอาการ พลังตับเเละไตพร่อง  </p>
+                            <p class="result-title">治疗方法💉: 滋养肝肾 ฟื้นฟูการไหลเวียนของพลัง บำรุงพลังตับเเละไต</p>
+                            <p class="result-title">运用方剂💊: 左归丸+地黄饮加减</p>
+                            <p class="result-title">运用针灸主穴💊: 基本运用กระตุ้นฟื้นฟูระบบประสาท เปิดทวารสมอง：人中，下极泉，内关，合谷，委中，三阴交，太冲: (กระตุ้นกล้ามเนื้อ การไหลเวียนเเละลมปราณ ฟื้นฟูข้อต่อเเละเส้นเอ็น)
+                               加减 百会，四神聪，头针，肩三针，壁闹，曲池，手三里，外关，合谷，上八邪，膝盖三针，足三里，阳陵穿，丰隆，三阴交，太溪，太冲，下八邪 </p>
+                        `;
+                        break;
+
+                }
+            }
+            
+            
+            
+            
+            
+            
+            if (selecteddiarrhea) {
+                switch (selecteddiarrhea) {
+                    case 'coldDamp':
+                        resultHTML += `
+                            <h3 class="result-title">12.อุจจาระร่วง (泄泻 Diarrhea)🤢💩</h3>
+                            <p class="result-title">证型🧑‍⚕️:寒湿内盛证  กลุ่มอาการ ความเย็นอุดกลั้นภายใน </p>
+                            <p class="result-title">治疗方法💉: 芳香化湿,解表散寒 ใช้กลิ่นหอมของยาช่วยขจัดความชื้น, ระบายภายนอก สลายความเย็น </p>
+                            <p class="result-title">运用方剂💊: 藿香正气散加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天枢，上巨虚，阴陵泉，水分加减<br>操作  毫针泻法。神阙用隔姜灸法。
+                            </p>
+                        `;
+                        break;
+                    case 'hotDamp':
+                        resultHTML += `
+                            <h3 class="result-title">12.อุจจาระร่วง (泄泻 Diarrhea)🤢💩</h3>
+                            <p class="result-title">证型🧑‍⚕️:湿热伤中证 กลุ่มอาการ ร้อนชื้นทำลายจงเจียว </p>
+                            <p class="result-title">治疗方法💉:清热燥湿,分利止泻 ขจัดความร้อน ทำให้ความชื้นแห้ง, ระบายปัสสาวะและแก้อาการท้องเสีย</p>
+                            <p class="result-title">运用方剂💊: 葛根芩连汤加减 </p>
+                            <p class="result-title">运用针灸主穴💊: 天枢，上巨虚，阴陵泉，水分加减<br>操作  毫针泻法。神阙用隔姜灸法。                     </p>
+                        `;
+                        break;
+                        
+                        case 'foodStagnation':
+                    resultHTML = `
+                        <h3 class="result-title">12.อุจจาระร่วง (泄泻 Diarrhea)🤢💩</h3>
+                        <p class="result-title">证型🧑‍⚕️:食滞肠胃证 กลุ่มอาการ อาหารติดค้างที่ลำไส้-กระเพาะอาหาร</p>
+                        <p class="result-title">治疗方法💉: 消食导滞,和中止泻 ช่วยย่อยอาหาร ขจัดการคั่งค้าง, ปรับสมดุลม้าม-กระเพาะ หยุดท้องเสีย </p>
+                        <p class="result-title">运用方剂💊: 保和丸加减</p>
+                        <p class="result-title">运用针灸主穴💊: 天枢，上巨虚，阴陵泉，水分加减<br>操作  毫针泻法。神阙用隔姜灸法。                     </p>
+
+                    
+
+                    `;
+                    break;
+                case 'spleenStomachDeficiency':
+                    resultHTML = `
+                        <h3 class="result-title">12.อุจจาระร่วง (泄泻 Diarrhea)🤢💩</h3>
+                        <p class="result-title">证型🧑‍⚕️:脾胃虚弱证  กลุ่มอาการ ม้ามเเละกระเพาะพร่อง </p>
+                        <p class="result-title">治疗方法💉: 健脾益气,化湿止泻 บำรุงม้าม เสริมชี่, ขจัดความชื้น แก้ท้องเสีย </p>
+                        <p class="result-title">运用方剂💊: 参苓白术散加减</p>
+                        <p class="result-title">运用针灸主穴💊: 神阙，天枢，足三里，公孙加减<br>操作  神阙用灸法；天枢用平补平泻法；足三里、公孙用补法。配穴按虚补实泻法操作。                     </p>
+
+                        
+
+                    `;
+                    break;
+                case 'kidneyYangDeficiency':
+                    resultHTML = `
+                        <h3 class="result-title">12.อุจจาระร่วง (泄泻 Diarrhea)🤢💩</h3>
+                        <p class="result-title">证型🧑‍⚕️:肾阳虚衰证  กลุ่มอาการ ไต-หยางพร่อง</p>
+                        <p class="result-title">治疗方法💉: 温肾健脾,固涩止泻 อบอุ่นไต บำรุงม้าม, ทำให้กักเก็บสารจำเป็น หยุดอาการท้องเสีย </p>
+                        <p class="result-title">运用方剂💊: 四神丸加减</p>
+                        <p class="result-title">运用针灸主穴💊: 神阙，天枢，足三里，公孙加减<br><br>操作  神阙用灸法；天枢用平补平泻法；足三里、公孙用补法。配穴按虚补实泻法操作。                     </p>
+                    `;
+                    break;
+                case 'liverOveractingSpleen':
+                    resultHTML = `
+                        <h3 class="result-title">12.อุจจาระร่วง (泄泻 Diarrhea)🤢💩</h3>
+                        <p class="result-title">证型🧑‍⚕️: 肝气乘脾证 กลุ่มอาการ ลมปราณตับไปข่มการทำงานของม้าม</p>
+                        <p class="result-title">治疗方法💉: 抑肝扶脾 ระงับ (การเกิน) ของตับ และช่วยเสริมการทำงานของม้าม </p>
+                        <p class="result-title">运用方剂💊: 痛泻要方加减</p>
+                        <p class="result-title">运用针灸主穴💊: 神阙，天枢，足三里，公孙加减<br>操作  神阙用灸法；天枢用平补平泻法；足三里、公孙用补法。配穴按虚补实泻法操作。                     </p>
+                    `;
+                    break;
+                         
+
+                }
+            }
+            
+            
+              if (selectedconstipation) {
+                switch (selectedconstipation) {
+                    case 'heatType':
+                        resultHTML += `
+                            <h3 class="result-title">13.ท้องผูก (便秘 Constipation)</h3>
+                            <p class="result-title">证型🧑‍⚕️: 热秘 กลุ่มอาการ ท้องผูกแบบร้อน </p>
+                            <p class="result-title">治疗方法💉: 泻热导滞,润肠通便 ระบายความร้อน ขจัดการคั่งค้าง, ชุ่มลำไส้ ช่วยให้ขับถ่าย </p>
+                            <p class="result-title">运用方剂💊: 麻子仁丸加减</p>
+                            <p class="result-title">运用针灸主穴💊: 天枢，支沟，水道，归来，丰隆加减<br>
+                            操作  主穴用毫针泻法。配穴按虚补实泻法操作；神阙、关元用灸法。                         </p>
+
+                               
+
+                        `;
+                        break;
+                    case 'qiStagnationType':
+                        resultHTML += `
+                            <h3 class="result-title">13.ท้องผูก (便秘 Constipation)😖💩</h3>
+                            <p class="result-title">证型🧑‍⚕️:气秘 กลุ่มอาการ ท้องผูกแบบชี่ </p>
+                            <p class="result-title">治疗方法💉:顺气导滞 ทำให้การไหลเวียนของชี่เป็นปกติ ขจัดการคั่งค้าง </p>
+                            <p class="result-title">运用方剂💊: 六磨汤加减 </p>
+                            <p class="result-title">运用针灸主穴💊: 天枢，支沟，水道，归来，丰隆加减<br>
+                            操作  主穴用毫针泻法。配穴按虚补实泻法操作；神阙、关元用灸法。                         </p>
+                        `;
+                        break;
+                        
+                        case 'coldType':
+                    resultHTML = `
+                        <h3 class="result-title">13.ท้องผูก (便秘 Constipation)😖💩</h3>
+                        <p class="result-title">证型🧑‍⚕️: 冷秘 กลุ่มอาการ ท้องผูกแบบเย็น</p>
+                        <p class="result-title">治疗方法💉: 温里散寒,通便止痛 อบอุ่นภายใน สลายความเย็น, ช่วยให้ขับถ่าย บรรเทาอาการปวด </p>
+                        <p class="result-title">运用方剂💊: 温脾汤合半硫丸加减</p>
+                        <p class="result-title">运用针灸主穴💊: 天枢，支沟，水道，归来，丰隆加减<br>
+                        操作  主穴用毫针泻法。配穴按虚补实泻法操作；神阙、关元用灸法。                         </p>
+                    `;
+                    break;
+                case 'qiDeficiencyType':
+                    resultHTML = `
+                        <h3 class="result-title">13.ท้องผูก(便秘 Constipation)😖💩</h3>
+                        <p class="result-title">证型🧑‍⚕️: 气虚秘 กลุ่มอาการ ท้องผูกแบบลมปราณพร่อง </p>
+                        <p class="result-title">治疗方法💉: 益气润肠 เสริมชี่ บำรุงพลัง, ทำให้ลำไส้ชุ่มชื้น </p>
+                        <p class="result-title">运用方剂💊: 黄芪汤加减</p>
+                        <p class="result-title">运用针灸主穴💊: 天枢，支沟，水道，归来，丰隆加减<br>
+                        操作  主穴用毫针泻法。配穴按虚补实泻法操作；神阙、关元用灸法。                         </p>
+                    `;
+                    break;
+                case 'bloodDeficiencyType':
+                    resultHTML = `
+                        <h3 class="result-title">13.ท้องผูก (便秘 Constipation)😖💩</h3>
+                        <p class="result-title">证型🧑‍⚕️: 血虚秘 กลุ่มอาการ ท้องผูกแบบเลือดพร่อง</p>
+                        <p class="result-title">治疗方法💉: 养血润燥 บำรุงเลือด ขจัดความแห้ง </p>
+                        <p class="result-title">运用方剂💊: 润肠丸加减</p>
+                        <p class="result-title">运用针灸主穴💊: 天枢，支沟，水道，归来，丰隆加减<br>
+                        操作  主穴用毫针泻法。配穴按虚补实泻法操作；神阙、关元用灸法。                         </p>
+                    `;
+                    break;
+                case 'yinDeficiencyType':
+                    resultHTML = `
+                        <h3 class="result-title">13.ท้องผูก (便秘 Constipation)😖💩</h3>
+                        <p class="result-title">证型🧑‍⚕️: 阴虚秘 กลุ่มอาการ ท้องผูกแบบหยินพร่อง</p>
+                        <p class="result-title">治疗方法💉: 滋阴通便 บำรุงอิน ทำให้ขับถ่ายสะดวก </p>
+                        <p class="result-title">运用方剂💊: 增液汤加减</p>
+                        <p class="result-title">运用针灸主穴💊: 天枢，支沟，水道，归来，丰隆加减<br>
+                        操作  主穴用毫针泻法。配穴按虚补实泻法操作；神阙、关元用灸法。                        </p>
+                    `;
+                    break;
+                    
+                    
+                      case 'yangDeficiencyType':
+                    resultHTML = `
+                        <h3 class="result-title">13.ท้องผูก (便秘 Constipation)😖💩</h3>
+                        <p class="result-title">证型🧑‍⚕️:阳虚秘 กลุ่มอาการ ท้องผูกแบบหยางพร่อง </p>
+                        <p class="result-title">治疗方法💉: 温阳通便 อุ่นหยาง ช่วยให้ขับถ่าย</p>
+                        <p class="result-title">运用方剂💊: 济川煎加减</p>
+                        <p class="result-title">运用针灸主穴💊: 天枢，支沟，水道，归来，丰隆加减<br>
+                        操作  主穴用毫针泻法。配穴按虚补实泻法操作；神阙、关元用灸法。                     </p>
+                    `;
+                    break;
+                         
+                         
+
+                }
+            }
+            
+            
+            
+            
+            		if (selectedvomiting) {
+                switch (selectedvomiting) {
+                    case 'externalColdType':
+                        resultHTML += `
+                            <h3 class="result-title">14.อาเจียน (呕吐 vomiting)🤮</h3>
+                            <p class="result-title">证型🧑‍⚕️: 外邪犯胃证 กลุ่มอาการ ความเย็นจากภายนอกมากระทบ</p>
+                            <p class="result-title">治疗方法💉: 疏邪解表,化浊和中 ขับไล่ปัจจัยก่อโรค ระบายภายนอก, ขจัดความขุ่นมัว ปรับสมดุลม้าม-กระเพาะอาหาร</p>
+                            <p class="result-title">运用方剂💊: 藿香正气散加减</p>
+                            <p class="result-title">运用针灸主穴💊: 内关，足三里，中脘加减 <br>
+                            操作  足三里平补平泻法，内关、中脘用泻法。配穴按虚补实泻法操作；虚寒者，可加用艾灸。呕吐发作时，可在内关穴行强刺激并持续运针1～3分钟                      </p>
+                        `;
+                        break;
+                    case 'foodStagnationType':
+                        resultHTML += `
+                            <h3 class="result-title">14.อาเจียน (呕吐 vomiting)🤮</h3>
+                            <p class="result-title">证型🧑‍⚕️: 食滞内停证 กลุ่มอาการ อาหารติดคั่งค้างภายใน</p>
+                            <p class="result-title">治疗方法💉:消食化滞,和胃降逆 ช่วยย่อยอาหาร สลายการคั่งค้าง, ปรับกระเพาะให้สมดุล ลดการย้อนขึ้น </p>
+                            <p class="result-title">运用方剂💊: 保和丸加减 </p>
+                            <p class="result-title">运用针灸主穴💊: 内关，足三里，中脘加减<br>
+                            操作  足三里平补平泻法，内关、中脘用泻法。配穴按虚补实泻法操作；虚寒者，可加用艾灸。呕吐发作时，可在内关穴行强刺激并持续运针1～3分钟                       </p>
+                        `;
+                        break;
+                        
+                        case 'phlegmFluidType':
+                    resultHTML = `
+                        <h3 class="result-title">14.อาเจียน (呕吐 vomiting)🤮</h3>
+                        <p class="result-title">证型🧑‍⚕️:痰饮内阻证 กลุ่มอาการ เสมหะและสารน้ำคั่งค้างภายใน </p>
+                        <p class="result-title">治疗方法💉: 温中化饮,和胃降逆 อุ่นกลางกาย (ม้าม-กระเพาะ) สลายเสมหะน้ำคั่ง, ปรับกระเพาะ ลดการย้อนขึ้น</p>
+                        <p class="result-title">运用方剂💊: 小半夏汤合苓桂术甘汤加减</p>
+                        <p class="result-title">运用针灸主穴💊: 内关，足三里，中脘加减<br>
+                        操作  足三里平补平泻法，内关、中脘用泻法。配穴按虚补实泻法操作；虚寒者，可加用艾灸。呕吐发作时，可在内关穴行强刺激并持续运针1～3分钟                       </p>
+                    `;
+                    break;
+                case 'liverQiOveractingStomachType':
+                    resultHTML = `
+                        <h3 class="result-title">14.อาเจียน (呕吐 vomiting)🤮</h3>
+                        <p class="result-title">证型🧑‍⚕️:肝气犯胃证 กลุ่มอาการ ลมปราณตับไปกระทบกระเพาะ </p>
+                        <p class="result-title">治疗方法💉: 疏肝理气,和胃降逆 ระบายตับ คลายชี่, ปรับกระเพาะให้สมดุล ลดการย้อนขึ้น</p>
+                        <p class="result-title">运用方剂💊: 四七汤加减</p>
+                        <p class="result-title">运用针灸主穴💊: 内关，足三里，中脘加减<br>
+                        操作  足三里平补平泻法，内关、中脘用泻法。配穴按虚补实泻法操作；虚寒者，可加用艾灸。呕吐发作时，可在内关穴行强刺激并持续运针1～3分钟                       </p>
+                    `;
+                    break;
+                case 'spleenStomachQiDeficiencyType':
+                    resultHTML = `
+                        <h3 class="result-title">14.อาเจียน (呕吐 vomiting)🤮</h3>
+                        <p class="result-title">证型🧑‍⚕️:脾胃气虚证 กลุ่มอาการ ลมปราณม้ามและกระเพาะพร่อง</p>
+                        <p class="result-title">治疗方法💉: 健脾益气, 和胃降逆 บำรุงม้าม เสริมชี่, ปรับกระเพาะให้สมดุล ลดการย้อนขึ้น </p>
+                        <p class="result-title">运用方剂💊: 香砂六君汤加减</p>
+                        <p class="result-title">运用针灸主穴💊: 内关，足三里，中脘加减<br>
+                        操作  足三里平补平泻法，内关、中脘用泻法。配穴按虚补实泻法操作；虚寒者，可加用艾灸。呕吐发作时，可在内关穴行强刺激并持续运针1～3分钟                       </p>
+                    `;
+                    break;
+                case 'spleenStomachYangDeficiencyType':
+                    resultHTML = `
+                        <h3 class="result-title">14.อาเจียน (呕吐 vomiting)🤮</h3>
+                        <p class="result-title">证型🧑‍⚕️:脾胃阳虚证 กลุ่มอาการ หยางของม้าม-กระเพาะพร่อง</p>
+                        <p class="result-title">治疗方法💉: 温中健脾, 和胃降逆 อุ่นจงเจียว บำรุงม้าม, ปรับกระเพาะให้สมดุล ลดการย้อนขึ้น </p>
+                        <p class="result-title">运用方剂💊: 理中汤加减/p>
+                        <p class="result-title">运用针灸主穴💊: 内关，足三里，中脘加减<br>
+                        操作  足三里平补平泻法，内关、中脘用泻法。配穴按虚补实泻法操作；虚寒者，可加用艾灸。呕吐发作时，可在内关穴行强刺激并持续运针1～3分钟                       </p>
+                    `;
+                    break;
+                    
+                    
+                      case 'stomachYinDeficiencyType':
+                    resultHTML = `
+                        <h3 class="result-title">14.อาเจียน (呕吐 vomiting)🤮</h3>
+                        <p class="result-title">证型🧑‍⚕️: 胃阴不足证 กลุ่มอาการ หยินของกระเพาะไม่เพียงพอ</p>
+                        <p class="result-title">治疗方法💉: 滋养胃阴,降逆止呕  บำรุงเลี้ยงอินของกระเพาะ, ลดการย้อนขึ้น ห้ามอาเจียน </p>
+                        <p class="result-title">运用方剂💊: 麦门冬汤加减</p>
+                        <p class="result-title">运用针灸主穴💊: 内关，足三里，中脘加减<br>
+                        操作  足三里平补平泻法，内关、中脘用泻法。配穴按虚补实泻法操作；虚寒者，可加用艾灸。呕吐发作时，可在内关穴行强刺激并持续运针1～3分钟                     </p>
+                    `;
+                    break;
+             
+                }
+            }
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+
+            if (!resultHTML) {
+                resultHTML = "<p class='result-text'>กรุณาเลือกกลุ่มอาการ</p>";
+            }
+
+            document.getElementById('result').innerHTML = resultHTML;
+        }
+
+        function resetForm() {
+            document.getElementById('ana').selectedIndex = 0;
+            document.getElementById('cough').selectedIndex = 0;
+            document.getElementById('stroke').selectedIndex = 0;
+            document.getElementById('headache').selectedIndex = 0;
+             document.getElementById('arthritis').selectedIndex = 0;
+             document.getElementById('diarrhea').selectedIndex = 0;
+              document.getElementById('constipation').selectedIndex = 0;
+              document.getElementById('vomiting').selectedIndex = 0;
+              document.getElementById('dizziness').selectedIndex = 0;
+              document.getElementById('cervical').selectedIndex = 0;
+              document.getElementById('insomniaType').selectedIndex = 0;
+              document.getElementById('Lowbackpain').selectedIndex = 0;
+               document.getElementById('sciatica').selectedIndex = 0;
+                document.getElementById('stressDisorder').selectedIndex = 0;
+              
+            document.getElementById('result').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
